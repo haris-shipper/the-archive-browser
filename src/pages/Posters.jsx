@@ -528,9 +528,10 @@ export default function Posters() {
     })
   }, [])
 
-  // Wheel → pan; ⌘+wheel → zoom
+  // Wheel → pan; ⌘+wheel → zoom (disabled in terminal mode so native scroll works)
   useEffect(() => {
     const onWheel = e => {
+      if (isTerminal) return
       e.preventDefault()
       if (e.metaKey || e.ctrlKey) {
         const factor = e.deltaY > 0 ? 0.95 : 1 / 0.95
