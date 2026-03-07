@@ -1,0 +1,80 @@
+{
+  "company": "General Electric",
+  "slug": "general-electric",
+  "founded": 1892,
+  "industry": "Industrial / Conglomerate",
+  "region": "us",
+  "wikidata": "Q54173",
+  "entries": [
+    {
+      "id": "ge-1892-schenectady",
+      "year_start": 1892,
+      "year_end": 1974,
+      "label": "General Electric Works Schenectady",
+      "city": "Schenectady",
+      "address": "1 River Road, Schenectady, NY",
+      "commons_category": "General Electric Schenectady",
+      "aliases": [
+        "GE Schenectady",
+        "Edison Machine Works",
+        "Schenectady Works",
+        "General Electric Building Schenectady"
+      ],
+      "description": "General Electric's original home and longest-standing headquarters, on the banks of the Mohawk River in Schenectady, New York. Founded on the merger of Edison General Electric and Thomson-Houston, the Schenectady complex grew into one of the largest industrial campuses in America. Thomas Edison himself operated here, and the site remained GE's executive nerve center for over eighty years.",
+      "images": [
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Edison_machine_works_goerck_street_new_york_1881.png",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Edison_machine_works_goerck_street_new_york_1881.png/960px-Edison_machine_works_goerck_street_new_york_1881.png",
+          "title": "Edison machine works goerck street new york 1881",
+          "description": "An 1881 photograph of the The Edison Machine Works, formerly the Etna Iron Works, located on Goerck Street, Manhattan by Edison employee Charles L. Clarke. \nThe Edison Machine Works was a manufacturing company set up to produce dynamos, large electric motors, and other components of the electrical illumination system being built by Thomas A. Edison in New York City in the 1880s.\n\nThis section of Manhattan's Lower East Side was cleared in the 1950s to make way for the large Baruch Houses project so the building and Goerck Street itself no longer exists.",
+          "date": "1881",
+          "license": "Public domain",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AEdison%20machine%20works%20goerck%20street%20new%20york%201881.png"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Employees_in_front_of_Edison_Machine_Works%2C_Goerck_St._New_York_City._%2824536ff6753c431ca2d00a77a9b670ec%29.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Employees_in_front_of_Edison_Machine_Works%2C_Goerck_St._New_York_City._%2824536ff6753c431ca2d00a77a9b670ec%29.jpg/960px-Employees_in_front_of_Edison_Machine_Works%2C_Goerck_St._New_York_City._%2824536ff6753c431ca2d00a77a9b670ec%29.jpg",
+          "title": "Employees in front of Edison Machine Works, Goerck St. New York City.",
+          "description": "Employees in front of Edison Machine Works, Goerck St. New York City.\nEmployees in front of Edison Machine Works, Goerck St. New York City. From L to R: Jim Carr, R. Lozier, H. McLean, E.J. Berggren, W. Scott, J.R. Campbell, W.M. McDougall.\nKeywords: new york; new york city; Edison Companies and Laboratories; (EDIS Historical Photo Series Name)",
+          "date": "1885<div style=\"display: none;\">date QS:P571,+1885-00-00T00:00:00Z/9</div>",
+          "license": "Public domain",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AEmployees%20in%20front%20of%20Edison%20Machine%20Works%2C%20Goerck%20St.%20New%20York%20City.%20(24536ff6753c431ca2d00a77a9b670ec).jpg"
+        }
+      ]
+    },
+    {
+      "id": "ge-1974-fairfield",
+      "year_start": 1974,
+      "year_end": 2016,
+      "label": "GE Corporate Headquarters Fairfield",
+      "city": "Fairfield",
+      "address": "3135 Easton Turnpike, Fairfield, CT 06828",
+      "commons_category": null,
+      "aliases": [
+        "General Electric Fairfield",
+        "GE Fairfield campus",
+        "3135 Easton Turnpike"
+      ],
+      "description": "Under CEO Reginald Jones and later Jack Welch, GE relocated its corporate headquarters from Schenectady to this sprawling campus in Fairfield, Connecticut in 1974. The Fairfield headquarters became synonymous with the Welch era — one of the most studied periods of American corporate management — and served as GE's home for over four decades.",
+      "images": []
+    },
+    {
+      "id": "ge-2016-boston",
+      "year_start": 2016,
+      "year_end": 2022,
+      "label": "GE Boston Headquarters",
+      "city": "Boston",
+      "address": "5 Necco Street, Boston, MA 02210",
+      "commons_category": null,
+      "aliases": [
+        "General Electric Boston",
+        "GE Fort Point",
+        "5 Necco Street Boston"
+      ],
+      "description": "GE's controversial move from Fairfield to the Fort Point neighborhood of Boston in 2016, announced as part of a strategic repositioning to attract technology talent. The company occupied a converted industrial building in the Seaport District. GE vacated the building in 2022 as part of further restructuring.",
+      "images": []
+    }
+  ]
+}

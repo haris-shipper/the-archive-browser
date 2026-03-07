@@ -1,0 +1,974 @@
+{
+  "company": "Ford Motor Company",
+  "slug": "ford-motor-company",
+  "founded": 1903,
+  "industry": "Automotive",
+  "region": "us",
+  "wikidata": "Q44294",
+  "entries": [
+    {
+      "id": "ford-1903-mack-avenue",
+      "year_start": 1903,
+      "year_end": 1904,
+      "label": "Mack Avenue Plant",
+      "city": "Detroit",
+      "address": "585 Mack Avenue, Detroit, MI",
+      "commons_category": null,
+      "aliases": [
+        "Ford Mack Avenue Plant",
+        "Mack Avenue Ford"
+      ],
+      "description": "Ford's original factory and executive office, rented for $75 a month in the summer of 1903. Henry Ford and his twelve backers assembled the first Ford cars here from Dodge Brothers-supplied components. The single-story wooden building produced 1,700 cars in its first year before the operation outgrew it entirely.",
+      "images": [
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Ford_Mack_Avenue_Plant_1904.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Ford_Mack_Avenue_Plant_1904.jpg",
+          "title": "Ford Mack Avenue Plant 1904",
+          "description": "A postcard of the Ford Mack Avenue Plant.",
+          "date": "circa 1904",
+          "license": "Public domain",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AFord%20Mack%20Avenue%20Plant%201904.jpg"
+        }
+      ]
+    },
+    {
+      "id": "ford-1904-piquette-avenue",
+      "year_start": 1904,
+      "year_end": 1910,
+      "label": "Piquette Avenue Plant",
+      "city": "Detroit",
+      "address": "461 Piquette Avenue, Detroit, MI 48202",
+      "commons_category": "Ford Piquette Avenue Plant",
+      "aliases": [
+        "Piquette Plant",
+        "Ford Piquette Plant",
+        "Piquette Avenue Plant Ford"
+      ],
+      "description": "Built by Ford and opened in 1904, the Piquette Avenue Plant is where Henry Ford and his small team secretly developed the Model T in a locked experimental room on the third floor. The three-story brick building was the largest automobile factory in the world when it opened. It is now a National Historic Landmark and museum.",
+      "images": [
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Ford_Piquette_Avenue_Plant_-_Detroit_Michigan.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Ford_Piquette_Avenue_Plant_-_Detroit_Michigan.jpg/960px-Ford_Piquette_Avenue_Plant_-_Detroit_Michigan.jpg",
+          "title": "Ford Piquette Avenue Plant - Detroit Michigan",
+          "description": "The Ford Piquette Avenue Plant in Detroit, Michigan, United States, is a designated US National Historic Landmark and is listed on the US National Register of Historic Places (NRHP). In addition, it is within the Piquette Avenue Industrial Historic District.NRHP reference number 02000041",
+          "date": "2008-02-03",
+          "license": "CC BY-SA 3.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AFord%20Piquette%20Avenue%20Plant%20-%20Detroit%20Michigan.jpg",
+          "verified_via": "commons_category"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/86/Ford_Piquette_Avenue_Plant_facade_-_Detroit_Michigan.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Ford_Piquette_Avenue_Plant_facade_-_Detroit_Michigan.jpg/960px-Ford_Piquette_Avenue_Plant_facade_-_Detroit_Michigan.jpg",
+          "title": "Ford Piquette Avenue Plant facade - Detroit Michigan",
+          "description": "The Ford Piquette Avenue Plant in Detroit, Michigan, United States, is a designated US National Historic Landmark and is listed on the US National Register of Historic Places (NRHP). In addition, it is within the Piquette Avenue Industrial Historic District.NRHP reference number 02000041",
+          "date": "2008-02-03",
+          "license": "CC BY-SA 3.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AFord%20Piquette%20Avenue%20Plant%20facade%20-%20Detroit%20Michigan.jpg",
+          "verified_via": "commons_category"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Piquette_Avenue_-_Detroit_Michigan.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Piquette_Avenue_-_Detroit_Michigan.jpg/960px-Piquette_Avenue_-_Detroit_Michigan.jpg",
+          "title": "Piquette Avenue - Detroit Michigan",
+          "description": "Piquette Avenue in Detroit, Michigan, United States, lies at the heart of the Piquette Avenue Industrial Historic District. Piquette is seen here looking east from Woodward.",
+          "date": "2008-06-14",
+          "license": "CC BY-SA 3.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3APiquette%20Avenue%20-%20Detroit%20Michigan.jpg",
+          "verified_via": "commons_category"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Fordpiquetteplant.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Fordpiquetteplant.jpg/960px-Fordpiquetteplant.jpg",
+          "title": "Fordpiquetteplant",
+          "description": "Ford Piquette Plant, 411 Piquette Ave, Detroit, MI",
+          "date": "2009-11-06",
+          "license": "Public domain",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AFordpiquetteplant.jpg",
+          "verified_via": "commons_category"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/71/Ford_N.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/7/71/Ford_N.jpg",
+          "title": "Ford N",
+          "description": "Henry Ford riding in a Ford Model N around 1906. The building in the background is the Ford Piquette Avenue Plant in Detroit, Michigan, where the car was made.",
+          "date": "circa 1906<div style=\"display: none;\">date QS:P,+1906-00-00T00:00:00Z/9,P1480,Q5727902</div>",
+          "license": "Public domain",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AFord%20N.jpg",
+          "verified_via": "commons_category"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Ford_Piquette_Avenue_Plant.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Ford_Piquette_Avenue_Plant.jpg/960px-Ford_Piquette_Avenue_Plant.jpg",
+          "title": "Ford Piquette Avenue Plant",
+          "description": "This photograph of the Ford Piquette Avenue Plant in Detroit, Michigan, was taken sometime around 1906 when Ford Motor Company occupied the building (it was built for the company in 1904). A Ford Model N (predecessor of the Ford Model T) can be seen driving east on Piquette Avenue in the foreground. Per the online archives of the Henry Ford here: [1], this picture was taken in 1905; however, a very similar picture in the same archives here: [2] is dated 1906. 1906 is the most plausible date for when this picture was taken, as engines for the Ford Model N did not begin to be produced until the spring of 1906. Source: National Historic Landmark Nomination – Ford Piquette Avenue Plant, p. 15",
+          "date": "circa 1906<div style=\"display: none;\">date QS:P,+1906-00-00T00:00:00Z/9,P1480,Q5727902</div>",
+          "license": "Public domain",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AFord%20Piquette%20Avenue%20Plant.jpg",
+          "verified_via": "commons_category"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Milwaukee_Junction%2C_Detroit%2C_MI%2C_USA_-_panoramio.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Milwaukee_Junction%2C_Detroit%2C_MI%2C_USA_-_panoramio.jpg/960px-Milwaukee_Junction%2C_Detroit%2C_MI%2C_USA_-_panoramio.jpg",
+          "title": "Milwaukee Junction, Detroit, MI, USA - panoramio",
+          "description": "Milwaukee Junction, Detroit, MI, USA",
+          "date": "Taken on 21 April 2014",
+          "license": "CC BY 3.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AMilwaukee%20Junction%2C%20Detroit%2C%20MI%2C%20USA%20-%20panoramio.jpg",
+          "verified_via": "commons_category"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Ford_Model_T_-_Serial_No._220%2C_Built_December_1908.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Ford_Model_T_-_Serial_No._220%2C_Built_December_1908.jpg/960px-Ford_Model_T_-_Serial_No._220%2C_Built_December_1908.jpg",
+          "title": "Ford Model T - Serial No. 220, Built December 1908",
+          "description": "Ford Model T Touring serial number 220, built in December 1908 as part of the 1909 model year, on display in the Ford Piquette Avenue Plant in Detroit, Michigan, where it was originally built. This is the second-oldest Model T known to still exist (Serial number 90 is owned by a private collector in Surrey British Columbia Canada. Which is the earliest known Restored two pedal two lever.). It is one of a very small number of surviving Model Ts to have the original two-pedal, two-lever transmission, along with the early water-pump-equipped engine. Ford switched to the Model T's standard three-pedal, one-lever transmission after the first 800 cars or so. This car also lacks the Touring model's optional windshield.",
+          "date": "2017-06-16 09:51:08",
+          "license": "CC BY-SA 4.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AFord%20Model%20T%20-%20Serial%20No.%20220%2C%20Built%20December%201908.jpg",
+          "verified_via": "commons_category"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Ford_Piquette_Avenue_Plant_-_Ford_Cars_Built.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Ford_Piquette_Avenue_Plant_-_Ford_Cars_Built.jpg/960px-Ford_Piquette_Avenue_Plant_-_Ford_Cars_Built.jpg",
+          "title": "Ford Piquette Avenue Plant - Ford Cars Built",
+          "description": "Ford Cars Built at the Ford Piquette Avenue Plant.",
+          "date": "2017-06-16 10:33:31",
+          "license": "CC BY-SA 4.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AFord%20Piquette%20Avenue%20Plant%20-%20Ford%20Cars%20Built.jpg",
+          "verified_via": "commons_category"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Ford_Piquette_Avenue_Plant_-_Henry_Ford%27s_Office.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Ford_Piquette_Avenue_Plant_-_Henry_Ford%27s_Office.jpg/960px-Ford_Piquette_Avenue_Plant_-_Henry_Ford%27s_Office.jpg",
+          "title": "Ford Piquette Avenue Plant - Henry Ford's Office",
+          "description": "Henry Ford's Office in the Ford Piquette Avenue Plant. Note the birdwatching telescope on the right. The large image in the foreground shows Henry Ford sitting in the office circa 1908 (source: [1]).",
+          "date": "2017-06-16 09:55:18",
+          "license": "CC BY-SA 4.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AFord%20Piquette%20Avenue%20Plant%20-%20Henry%20Ford's%20Office.jpg",
+          "verified_via": "commons_category"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Ford_Piquette_Avenue_Plant_-_Front_Exterior.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Ford_Piquette_Avenue_Plant_-_Front_Exterior.jpg/960px-Ford_Piquette_Avenue_Plant_-_Front_Exterior.jpg",
+          "title": "Ford Piquette Avenue Plant - Front Exterior",
+          "description": "The front exterior of the Ford Piquette Avenue Plant at 461 Piquette Street, Detroit, Michigan. Built in 1904, this building was the second home of the Ford Motor Company (and the oldest still standing), and was where the first Ford Model Ts were produced. Now a museum, it is the oldest, purpose-built car factory building in the world open to the public. The building's façade was fully restored and revealed to the public on September 27, 2008, the 100th anniversary of the first Ford Model T to roll out of the plant.",
+          "date": "2017-06-16 09:40:06",
+          "license": "CC BY-SA 4.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AFord%20Piquette%20Avenue%20Plant%20-%20Front%20Exterior.jpg",
+          "verified_via": "commons_category"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Ford_Piquette_Avenue_Plant_-_Second_Floor.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Ford_Piquette_Avenue_Plant_-_Second_Floor.jpg/960px-Ford_Piquette_Avenue_Plant_-_Second_Floor.jpg",
+          "title": "Ford Piquette Avenue Plant - Second Floor",
+          "description": "Part of the second floor of the Ford Piquette Avenue Plant.",
+          "date": "2017-06-16 10:44:15",
+          "license": "CC BY-SA 4.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AFord%20Piquette%20Avenue%20Plant%20-%20Second%20Floor.jpg",
+          "verified_via": "commons_category"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Ford_Piquette_Avenue_Plant_-_Cadillac.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Ford_Piquette_Avenue_Plant_-_Cadillac.jpg/960px-Ford_Piquette_Avenue_Plant_-_Cadillac.jpg",
+          "title": "Ford Piquette Avenue Plant - Cadillac",
+          "description": "A 1911 Cadillac at the Ford Piquette Avenue Plant.",
+          "date": "2017-06-16 10:50:17",
+          "license": "CC BY-SA 4.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AFord%20Piquette%20Avenue%20Plant%20-%20Cadillac.jpg",
+          "verified_via": "commons_category"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/63/Ford_Piquette_Avenue_Plant_-_Dodge.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Ford_Piquette_Avenue_Plant_-_Dodge.jpg/960px-Ford_Piquette_Avenue_Plant_-_Dodge.jpg",
+          "title": "Ford Piquette Avenue Plant - Dodge",
+          "description": "A 1915 Dodge at the Ford Piquette Avenue Plant.",
+          "date": "2017-06-16 10:55:24",
+          "license": "CC BY-SA 4.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AFord%20Piquette%20Avenue%20Plant%20-%20Dodge.jpg",
+          "verified_via": "commons_category"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Ford_Piquette_Avenue_Plant_-_Semi-Truck.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Ford_Piquette_Avenue_Plant_-_Semi-Truck.jpg/960px-Ford_Piquette_Avenue_Plant_-_Semi-Truck.jpg",
+          "title": "Ford Piquette Avenue Plant - Semi-Truck",
+          "description": "An early example of a semi-truck at the Ford Piquette Avenue Plant.",
+          "date": "2017-06-16 11:09:50",
+          "license": "CC BY-SA 4.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AFord%20Piquette%20Avenue%20Plant%20-%20Semi-Truck.jpg",
+          "verified_via": "commons_category"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/99/Ford_Piquette_Avenue_Plant_-_Studebaker.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Ford_Piquette_Avenue_Plant_-_Studebaker.jpg/960px-Ford_Piquette_Avenue_Plant_-_Studebaker.jpg",
+          "title": "Ford Piquette Avenue Plant - Studebaker",
+          "description": "A 1916 Studebaker at the Ford Piquette Avenue Plant.",
+          "date": "2017-06-16 10:56:52",
+          "license": "CC BY-SA 4.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AFord%20Piquette%20Avenue%20Plant%20-%20Studebaker.jpg",
+          "verified_via": "commons_category"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Ford_Piquette_Avenue_Plant_-_Third_Floor.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Ford_Piquette_Avenue_Plant_-_Third_Floor.jpg/960px-Ford_Piquette_Avenue_Plant_-_Third_Floor.jpg",
+          "title": "Ford Piquette Avenue Plant - Third Floor",
+          "description": "Part of the third floor of the Ford Piquette Avenue Plant.",
+          "date": "2017-06-16 11:19:07",
+          "license": "CC BY-SA 4.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AFord%20Piquette%20Avenue%20Plant%20-%20Third%20Floor.jpg",
+          "verified_via": "commons_category"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Ford_Piquette_Avenue_Plant_-_Model_T_Assortment.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Ford_Piquette_Avenue_Plant_-_Model_T_Assortment.jpg/960px-Ford_Piquette_Avenue_Plant_-_Model_T_Assortment.jpg",
+          "title": "Ford Piquette Avenue Plant - Model T Assortment",
+          "description": "An assortment of Ford Model Ts at the Ford Piquette Avenue Plant.",
+          "date": "2017-06-16 11:23:03",
+          "license": "CC BY-SA 4.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AFord%20Piquette%20Avenue%20Plant%20-%20Model%20T%20Assortment.jpg",
+          "verified_via": "commons_category"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Ford_Piquette_Avenue_Plant_-_Front_Fa%C3%A7ade.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Ford_Piquette_Avenue_Plant_-_Front_Fa%C3%A7ade.jpg/960px-Ford_Piquette_Avenue_Plant_-_Front_Fa%C3%A7ade.jpg",
+          "title": "Ford Piquette Avenue Plant - Front Façade",
+          "description": "The front façade of the Ford Piquette Avenue Plant at 461 Piquette Street, Detroit, Michigan. Built in 1904, this building was the second home of the Ford Motor Company (and the oldest still standing), and was where the first Ford Model Ts were produced. Now a museum, it is the oldest, purpose-built car factory building in the world open to the public. The building's façade was fully restored and revealed to the public on September 27, 2008, the 100th anniversary of the first Ford Model T to roll out of the plant.",
+          "date": "2017-06-16 09:44:00",
+          "license": "CC BY-SA 4.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AFord%20Piquette%20Avenue%20Plant%20-%20Front%20Fa%C3%A7ade.jpg",
+          "verified_via": "commons_category"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Ford_piquette_down_the_street.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Ford_piquette_down_the_street.jpg/960px-Ford_piquette_down_the_street.jpg",
+          "title": "Ford piquette down the street",
+          "description": "A view of the historic Ford Piquette plant from across the intersection of Piquette and Beaubien Streets showing its context in the industrial neighborhood of Milwaukee Junction, Detroit.",
+          "date": "2017-05-14 14:02:30",
+          "license": "CC BY-SA 4.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AFord%20piquette%20down%20the%20street.jpg",
+          "verified_via": "commons_category"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Detroit_December_2021_37_%28Ford_Piquette_Avenue_Plant%29.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Detroit_December_2021_37_%28Ford_Piquette_Avenue_Plant%29.jpg/960px-Detroit_December_2021_37_%28Ford_Piquette_Avenue_Plant%29.jpg",
+          "title": "Detroit December 2021 37 (Ford Piquette Avenue Plant)",
+          "description": "The Ford Piquette Avenue Plant in Detroit, Michigan (United States).",
+          "date": "2021-12-29",
+          "license": "CC BY-SA 4.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3ADetroit%20December%202021%2037%20(Ford%20Piquette%20Avenue%20Plant).jpg",
+          "verified_via": "commons_category"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Detroit_December_2021_38_%28Ford_Piquette_Avenue_Plant%29.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Detroit_December_2021_38_%28Ford_Piquette_Avenue_Plant%29.jpg/960px-Detroit_December_2021_38_%28Ford_Piquette_Avenue_Plant%29.jpg",
+          "title": "Detroit December 2021 38 (Ford Piquette Avenue Plant)",
+          "description": "The Ford Piquette Avenue Plant in Detroit, Michigan (United States).",
+          "date": "2021-12-29",
+          "license": "CC BY-SA 4.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3ADetroit%20December%202021%2038%20(Ford%20Piquette%20Avenue%20Plant).jpg",
+          "verified_via": "commons_category"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/88/Wayne_County_-_Ford_Piquette_Avenue_Plant_-_20220428133826.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Wayne_County_-_Ford_Piquette_Avenue_Plant_-_20220428133826.jpg/960px-Wayne_County_-_Ford_Piquette_Avenue_Plant_-_20220428133826.jpg",
+          "title": "Wayne County - Ford Piquette Avenue Plant - 20220428133826",
+          "description": "Wayne County, Ford Piquette Avenue Plant.",
+          "date": "Taken on 28 April 2022, 13:38:26",
+          "license": "CC BY-SA 4.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AWayne%20County%20-%20Ford%20Piquette%20Avenue%20Plant%20-%2020220428133826.jpg",
+          "verified_via": "commons_category"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Ford_Piquette_Avenue_Plant_-_Oldsmobile_Curved_Dash.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Ford_Piquette_Avenue_Plant_-_Oldsmobile_Curved_Dash.jpg/960px-Ford_Piquette_Avenue_Plant_-_Oldsmobile_Curved_Dash.jpg",
+          "title": "Ford Piquette Avenue Plant - Oldsmobile Curved Dash",
+          "description": "Car on display at Ford Piquette Avenue Plant in Detroit, Michigan.",
+          "date": "2025-01-18 10:38:07",
+          "license": "CC BY-SA 4.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AFord%20Piquette%20Avenue%20Plant%20-%20Oldsmobile%20Curved%20Dash.jpg",
+          "verified_via": "commons_category"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Ford_Piquette_Avenue_Plant_-_Ford_Quadricycle_Replica.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Ford_Piquette_Avenue_Plant_-_Ford_Quadricycle_Replica.jpg/960px-Ford_Piquette_Avenue_Plant_-_Ford_Quadricycle_Replica.jpg",
+          "title": "Ford Piquette Avenue Plant - Ford Quadricycle Replica",
+          "description": "Car on display at Ford Piquette Avenue Plant in Detroit, Michigan.",
+          "date": "2025-01-18 10:37:56",
+          "license": "CC BY-SA 4.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AFord%20Piquette%20Avenue%20Plant%20-%20Ford%20Quadricycle%20Replica.jpg",
+          "verified_via": "commons_category"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Ford_Piquette_Avenue_Plant_-_Ford_Model_AC.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Ford_Piquette_Avenue_Plant_-_Ford_Model_AC.jpg/960px-Ford_Piquette_Avenue_Plant_-_Ford_Model_AC.jpg",
+          "title": "Ford Piquette Avenue Plant - Ford Model AC",
+          "description": "Car on display at Ford Piquette Avenue Plant in Detroit, Michigan.",
+          "date": "2025-01-18 10:38:14",
+          "license": "CC BY-SA 4.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AFord%20Piquette%20Avenue%20Plant%20-%20Ford%20Model%20AC.jpg",
+          "verified_via": "commons_category"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Ford_Piquette_Avenue_Plant_-_Ford_Model_B.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Ford_Piquette_Avenue_Plant_-_Ford_Model_B.jpg/960px-Ford_Piquette_Avenue_Plant_-_Ford_Model_B.jpg",
+          "title": "Ford Piquette Avenue Plant - Ford Model B",
+          "description": "Car on display at Ford Piquette Avenue Plant in Detroit, Michigan.",
+          "date": "2025-01-18 10:38:28",
+          "license": "CC BY-SA 4.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AFord%20Piquette%20Avenue%20Plant%20-%20Ford%20Model%20B.jpg",
+          "verified_via": "commons_category"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Ford_Piquette_Avenue_Plant_-_Ford_Model_F.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Ford_Piquette_Avenue_Plant_-_Ford_Model_F.jpg/960px-Ford_Piquette_Avenue_Plant_-_Ford_Model_F.jpg",
+          "title": "Ford Piquette Avenue Plant - Ford Model F",
+          "description": "Car on display at Ford Piquette Avenue Plant in Detroit, Michigan.",
+          "date": "2025-01-18 10:39:15",
+          "license": "CC BY-SA 4.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AFord%20Piquette%20Avenue%20Plant%20-%20Ford%20Model%20F.jpg",
+          "verified_via": "commons_category"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Ford_Piquette_Avenue_Plant_-_Ford_Model_C.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Ford_Piquette_Avenue_Plant_-_Ford_Model_C.jpg/960px-Ford_Piquette_Avenue_Plant_-_Ford_Model_C.jpg",
+          "title": "Ford Piquette Avenue Plant - Ford Model C",
+          "description": "Car on display at Ford Piquette Avenue Plant in Detroit, Michigan.",
+          "date": "2025-01-18 10:38:51",
+          "license": "CC BY-SA 4.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AFord%20Piquette%20Avenue%20Plant%20-%20Ford%20Model%20C.jpg",
+          "verified_via": "commons_category"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Ford_Piquette_Avenue_Plant_-_Ford_Model_K.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Ford_Piquette_Avenue_Plant_-_Ford_Model_K.jpg/960px-Ford_Piquette_Avenue_Plant_-_Ford_Model_K.jpg",
+          "title": "Ford Piquette Avenue Plant - Ford Model K",
+          "description": "Car on display at Ford Piquette Avenue Plant in Detroit, Michigan.",
+          "date": "2025-01-18 10:39:25",
+          "license": "CC BY-SA 4.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AFord%20Piquette%20Avenue%20Plant%20-%20Ford%20Model%20K.jpg",
+          "verified_via": "commons_category"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Ford_Piquette_Avenue_Plant_-_Ford_Model_N.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Ford_Piquette_Avenue_Plant_-_Ford_Model_N.jpg/960px-Ford_Piquette_Avenue_Plant_-_Ford_Model_N.jpg",
+          "title": "Ford Piquette Avenue Plant - Ford Model N",
+          "description": "Car on display at Ford Piquette Avenue Plant in Detroit, Michigan.",
+          "date": "2025-01-18 10:39:36",
+          "license": "CC BY-SA 4.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AFord%20Piquette%20Avenue%20Plant%20-%20Ford%20Model%20N.jpg",
+          "verified_via": "commons_category"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Ford_Piquette_Avenue_Plant_-_Ford_Model_R.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Ford_Piquette_Avenue_Plant_-_Ford_Model_R.jpg/960px-Ford_Piquette_Avenue_Plant_-_Ford_Model_R.jpg",
+          "title": "Ford Piquette Avenue Plant - Ford Model R",
+          "description": "Car on display at Ford Piquette Avenue Plant in Detroit, Michigan.",
+          "date": "2025-01-18 10:39:59",
+          "license": "CC BY-SA 4.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AFord%20Piquette%20Avenue%20Plant%20-%20Ford%20Model%20R.jpg",
+          "verified_via": "commons_category"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Ford_Piquette_Avenue_Plant_-_Ford_Model_S.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Ford_Piquette_Avenue_Plant_-_Ford_Model_S.jpg/960px-Ford_Piquette_Avenue_Plant_-_Ford_Model_S.jpg",
+          "title": "Ford Piquette Avenue Plant - Ford Model S",
+          "description": "Car on display at Ford Piquette Avenue Plant in Detroit, Michigan.",
+          "date": "2025-01-18 10:40:25",
+          "license": "CC BY-SA 4.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AFord%20Piquette%20Avenue%20Plant%20-%20Ford%20Model%20S.jpg",
+          "verified_via": "commons_category"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Ford_Piquette_Avenue_Plant_-_Ford_Model_T.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Ford_Piquette_Avenue_Plant_-_Ford_Model_T.jpg/960px-Ford_Piquette_Avenue_Plant_-_Ford_Model_T.jpg",
+          "title": "Ford Piquette Avenue Plant - Ford Model T",
+          "description": "Car on display at Ford Piquette Avenue Plant in Detroit, Michigan.",
+          "date": "2025-01-18 10:40:52",
+          "license": "CC BY-SA 4.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AFord%20Piquette%20Avenue%20Plant%20-%20Ford%20Model%20T.jpg",
+          "verified_via": "commons_category"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/07/Ford_Piquette_Avenue_Plant_-_Studebaker_Model_ED.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Ford_Piquette_Avenue_Plant_-_Studebaker_Model_ED.jpg/960px-Ford_Piquette_Avenue_Plant_-_Studebaker_Model_ED.jpg",
+          "title": "Ford Piquette Avenue Plant - Studebaker Model ED",
+          "description": "Car on display at Ford Piquette Avenue Plant in Detroit, Michigan.",
+          "date": "2025-01-18 11:36:21",
+          "license": "CC BY-SA 4.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AFord%20Piquette%20Avenue%20Plant%20-%20Studebaker%20Model%20ED.jpg",
+          "verified_via": "commons_category"
+        }
+      ]
+    },
+    {
+      "id": "ford-1910-highland-park",
+      "year_start": 1910,
+      "year_end": 1927,
+      "label": "Highland Park Plant",
+      "city": "Highland Park",
+      "address": "91 Manchester Avenue, Highland Park, MI 48203",
+      "commons_category": "Highland Park Plant (Ford)",
+      "aliases": [
+        "Ford Highland Park Plant",
+        "Highland Park Ford",
+        "Highland Park Factory",
+        "Ford Highland Park"
+      ],
+      "description": "Designed by Albert Kahn and opened in 1910, the Highland Park Plant was where Ford introduced the world's first moving assembly line in 1913, cutting Model T production time from over twelve hours to under two. The plant's glass-and-concrete administration building — radical in its industrial use of daylight — served as Ford's corporate nerve center during the company's most explosive growth.",
+      "images": [
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/85/Highland_Park_Ford_plant.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Highland_Park_Ford_plant.jpg/960px-Highland_Park_Ford_plant.jpg",
+          "title": "Highland Park Ford plant",
+          "description": "The Highland Park Ford Motor Company plant — in Highland Park, Michigan.\nListed on the US National Register of Historic Places (NRHP), and is a designated National Historic Landmark.",
+          "date": "2008-02-03<br><i>3 February 2008 (original upload date)</i>",
+          "license": "CC BY-SA 3.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AHighland%20Park%20Ford%20plant.jpg"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Highland_Park_Ford_Plant_south_side.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Highland_Park_Ford_Plant_south_side.jpg/960px-Highland_Park_Ford_Plant_south_side.jpg",
+          "title": "Highland Park Ford Plant south side",
+          "description": "Highland Park Ford Plant south side streetscape. The Highland Park Ford Motor Company plant in Highland Park, Michigan, United States is listed on the US National Register of Historic Places (NRHP), and is a designated National Historic Landmark.",
+          "date": "2008-02-03",
+          "license": "CC BY-SA 3.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AHighland%20Park%20Ford%20Plant%20south%20side.jpg"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Highland_park_plant_complex.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Highland_park_plant_complex.jpg/960px-Highland_park_plant_complex.jpg",
+          "title": "Highland park plant complex",
+          "description": "Highland Park Ford Plant south side streetscape. The Highland Park Ford Motor Company plant in Highland Park, Michigan, United States is listed on the US National Register of Historic Places (NRHP), and is a designated National Historic Landmark.",
+          "date": "2008-02-03",
+          "license": "CC BY-SA 3.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AHighland%20park%20plant%20complex.jpg"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Highland_park_plant_1.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Highland_park_plant_1.jpg",
+          "title": "Highland park plant 1",
+          "description": "Highland Park Ford Plant c. 1922",
+          "date": "circa 1922<div style=\"display: none;\">date QS:P,+1922-00-00T00:00:00Z/9,P1480,Q5727902</div>",
+          "license": "Public domain",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AHighland%20park%20plant%201.jpg"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Highland_park_plant_2.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Highland_park_plant_2.jpg",
+          "title": "Highland park plant 2",
+          "description": "Highland Park Ford Plant c. 1922",
+          "date": "circa 1922<div style=\"display: none;\">date QS:P,+1922-00-00T00:00:00Z/9,P1480,Q5727902</div>",
+          "license": "Public domain",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AHighland%20park%20plant%202.jpg"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Farm_Mechanics_1922_Ford_Highland_Park.png",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Farm_Mechanics_1922_Ford_Highland_Park.png/960px-Farm_Mechanics_1922_Ford_Highland_Park.png",
+          "title": "Farm Mechanics 1922 Ford Highland Park",
+          "description": "A view of the Highland Park plant of the Ford Motor Company in 1922.",
+          "date": "1922-02-01",
+          "license": "Public domain",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AFarm%20Mechanics%201922%20Ford%20Highland%20Park.png"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Farm_Mechanics_1922_Ford_Highland_Park_cropped.png",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Farm_Mechanics_1922_Ford_Highland_Park_cropped.png/960px-Farm_Mechanics_1922_Ford_Highland_Park_cropped.png",
+          "title": "Farm Mechanics 1922 Ford Highland Park cropped",
+          "description": "A view of the Highland Park plant of the Ford Motor Company in 1922.",
+          "date": "1922-02-01",
+          "license": "Public domain",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AFarm%20Mechanics%201922%20Ford%20Highland%20Park%20cropped.png"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/88/Ford_Highland_Park_Manufacturing_Plant_and_strip_mall%2C_Highland_Park%2C_Michigan_-_20201213.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Ford_Highland_Park_Manufacturing_Plant_and_strip_mall%2C_Highland_Park%2C_Michigan_-_20201213.jpg/960px-Ford_Highland_Park_Manufacturing_Plant_and_strip_mall%2C_Highland_Park%2C_Michigan_-_20201213.jpg",
+          "title": "Ford Highland Park Manufacturing Plant and strip mall, Highland Park, Michigan - 20201213",
+          "description": "As seen in December 2020: the glorious past and banal present of Highland Park are both on display as we see a modern-day strip mall (anchored by discount retailers such as Rainbow, CitiTrends, and Super Dollar Center) along Woodward Avenue with the sprawling Ford Highland Park Manufacturing Plant, birthplace of the famous Model T, rising in the background.",
+          "date": "2020-12-13 14:03:15",
+          "license": "CC BY-SA 4.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AFord%20Highland%20Park%20Manufacturing%20Plant%20and%20strip%20mall%2C%20Highland%20Park%2C%20Michigan%20-%2020201213.jpg"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/be/Ford_Model_T_-_Serial_No._15%2C000%2C000%2C_Built_May_1927.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Ford_Model_T_-_Serial_No._15%2C000%2C000%2C_Built_May_1927.jpg/960px-Ford_Model_T_-_Serial_No._15%2C000%2C000%2C_Built_May_1927.jpg",
+          "title": "Ford Model T - Serial No. 15,000,000, Built May 1927",
+          "description": "Located on display in Greenfield Village in Dearborn, Michigan. This was the last Ford Model T manufactured at the Highland Park Ford Plant in Highland Park, Michigan, which was Ford Motor Company's flagship plant at the time.",
+          "date": "2017-06-17 11:39:19",
+          "license": "CC BY-SA 4.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AFord%20Model%20T%20-%20Serial%20No.%2015%2C000%2C000%2C%20Built%20May%201927.jpg"
+        }
+      ]
+    },
+    {
+      "id": "ford-1927-river-rouge",
+      "year_start": 1927,
+      "year_end": 1956,
+      "label": "River Rouge Complex",
+      "city": "Dearborn",
+      "address": "3001 Miller Road, Dearborn, MI 48120",
+      "commons_category": "River Rouge Complex",
+      "aliases": [
+        "Ford River Rouge",
+        "River Rouge Plant",
+        "Rouge Complex",
+        "Ford Rouge Plant",
+        "Ford Rouge Complex"
+      ],
+      "description": "Henry Ford's ultimate industrial vision: a self-sufficient city of steel spanning 1.5 square miles on the banks of the Rouge River. Iron ore arrived by freighter at one end; finished automobiles rolled out the other. By the 1930s it employed over 100,000 workers and housed its own power plant, steel mill, glass factory, and hospital. Diego Rivera immortalized it in the Detroit Industry Murals. Ford's executive offices operated from within the complex during this era.",
+      "images": [
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/River_Rouge_aerial_4a25915r.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/River_Rouge_aerial_4a25915r.jpg/960px-River_Rouge_aerial_4a25915r.jpg",
+          "title": "River Rouge aerial 4a25915r",
+          "description": "Aerial view of the Ford River Rouge plant (circa 1927).\nLocated on the River Rouge in Dearborn, Metro-Detroit, Michigan.",
+          "date": "Unknown date 1927",
+          "license": "Public domain",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3ARiver%20Rouge%20aerial%204a25915r.jpg"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/DEARBORN_SKYLINE._FORD_RIVER_ROUGE_PLANT_IN_BACKGROUND_-_NARA_-_549710.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/DEARBORN_SKYLINE._FORD_RIVER_ROUGE_PLANT_IN_BACKGROUND_-_NARA_-_549710.jpg/960px-DEARBORN_SKYLINE._FORD_RIVER_ROUGE_PLANT_IN_BACKGROUND_-_NARA_-_549710.jpg",
+          "title": "<div class=\"fn\">\n<i>DEARBORN SKYLINE. FORD RIVER ROUGE PLANT IN BACKGROUND</i></div>",
+          "description": "",
+          "date": "July 1973<div style=\"display: none;\">date QS:P571,+1973-07-00T00:00:00Z/10</div>",
+          "license": "Public domain",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3ADEARBORN%20SKYLINE.%20FORD%20RIVER%20ROUGE%20PLANT%20IN%20BACKGROUND%20-%20NARA%20-%20549710.jpg"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/RIVER_ROUGE_PLANT_OF_THE_FORD_MOTOR_COMPANY_COVERS_1200_ACRES_OF_LAND_IN_DEARBORN_-_NARA_-_549725.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/RIVER_ROUGE_PLANT_OF_THE_FORD_MOTOR_COMPANY_COVERS_1200_ACRES_OF_LAND_IN_DEARBORN_-_NARA_-_549725.jpg/960px-RIVER_ROUGE_PLANT_OF_THE_FORD_MOTOR_COMPANY_COVERS_1200_ACRES_OF_LAND_IN_DEARBORN_-_NARA_-_549725.jpg",
+          "title": "<div class=\"fn\">\n<i>RIVER ROUGE PLANT OF THE FORD MOTOR COMPANY COVERS 1200 ACRES OF LAND IN DEARBORN</i></div>",
+          "description": "",
+          "date": "June 1973<div style=\"display: none;\">date QS:P571,+1973-06-00T00:00:00Z/10</div>",
+          "license": "Public domain",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3ARIVER%20ROUGE%20PLANT%20OF%20THE%20FORD%20MOTOR%20COMPANY%20COVERS%201200%20ACRES%20OF%20LAND%20IN%20DEARBORN%20-%20NARA%20-%20549725.jpg"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/CMM_LAYOUT_ROOM_MACHINERY_Dearborn%2C_MI_HAER_MI-356-37.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/CMM_LAYOUT_ROOM_MACHINERY_Dearborn%2C_MI_HAER_MI-356-37.jpg/960px-CMM_LAYOUT_ROOM_MACHINERY_Dearborn%2C_MI_HAER_MI-356-37.jpg",
+          "title": "CMM LAYOUT ROOM MACHINERY Dearborn, MI HAER MI-356-37",
+          "description": "Title: CMM LAYOUT ROOM MACHINERY, X9, COLUMN 71 ON FIRST FLOOR. - B Building, 3001 Miller Road, Dearborn, Wayne County, MI\nMedium: 5 x 7\nReproduction Number: HAER MI-356-37\nRights Advisory: No known restrictions on images made by the U.S. Government; images copied from other sources may be restricted. (https://www.loc.gov/rr/print/res/114_habs.html)\nCall Number: HAER MI-356-37\nRepository: Library of Congress Prints and Photographs Division Washington, D.C. 20540 USA http://hdl.loc.gov/loc.pnp/pp.print\nPlace:\nMichigan -- Wayne County -- Dearborn\nLatitude/Longitude: 42.32222, -83.17639\nCollections:\nHistoric American Buildings Survey/Historic American Engineering Record/Historic American Landscapes Survey\nBookmark This Record: \n\n   https://www.loc.gov/pictures/item/mi0718.photos.196757p/",
+          "date": "2012-12-19",
+          "license": "Public domain",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3ACMM%20LAYOUT%20ROOM%20MACHINERY%20Dearborn%2C%20MI%20HAER%20MI-356-37.jpg"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Ford_Rouge_Plant_-_panoramio.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Ford_Rouge_Plant_-_panoramio.jpg/960px-Ford_Rouge_Plant_-_panoramio.jpg",
+          "title": "Ford Rouge Plant - panoramio",
+          "description": "Ford Rouge Plant",
+          "date": "Taken on 4 April 2015",
+          "license": "CC BY-SA 3.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AFord%20Rouge%20Plant%20-%20panoramio.jpg"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Ford_Rouge_Plant_panoramic_2019.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Ford_Rouge_Plant_panoramic_2019.jpg/960px-Ford_Rouge_Plant_panoramic_2019.jpg",
+          "title": "Ford Rouge Plant panoramic 2019",
+          "description": "Ford River Rouge Complex in 2019",
+          "date": "2019-06-24 14:50:40",
+          "license": "CC BY-SA 4.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AFord%20Rouge%20Plant%20panoramic%202019.jpg"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Ford_Rouge_Plant_green_roof_2019.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Ford_Rouge_Plant_green_roof_2019.jpg/960px-Ford_Rouge_Plant_green_roof_2019.jpg",
+          "title": "Ford Rouge Plant green roof 2019",
+          "description": "Green roof at Ford River Rouge Complex in 2019",
+          "date": "2019-06-24 14:47:56",
+          "license": "CC BY-SA 4.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AFord%20Rouge%20Plant%20green%20roof%202019.jpg"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Miller_Road_overpass_wide_view.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Miller_Road_overpass_wide_view.jpg/960px-Miller_Road_overpass_wide_view.jpg",
+          "title": "Miller Road overpass wide view",
+          "description": "Wide view of an overpass over Miller Road in Dearborn, Michigan, at Gate 4 of the Ford Rouge plant",
+          "date": "2023-10-02 12:54:18",
+          "license": "CC BY-SA 4.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AMiller%20Road%20overpass%20wide%20view.jpg"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/08/River_Rouge_tool_and_die8b00276r.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/0/08/River_Rouge_tool_and_die8b00276r.jpg",
+          "title": "River Rouge tool and die8b00276r",
+          "description": "Interior of the Ford River Rouge tool &amp; die factory — in Michigan.",
+          "date": "1941-05",
+          "license": "Public domain",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3ARiver%20Rouge%20tool%20and%20die8b00276r.jpg"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Bates_1941.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Bates_1941.jpg",
+          "title": "Bates 1941",
+          "description": "Leon Bates (UAW leader) handing out UAW—United Auto Workers literature during the 1941 organizing drive at the Ford Motor Company - River Rouge plant - gate #4 on Miller Road.",
+          "date": "1941",
+          "license": "Public domain",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3ABates%201941.jpg"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Charles_Sheeler%2C_River_Rouge_Plant%2C_1932_1_15_18_-whitneymuseum_%2839273167440%29.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Charles_Sheeler%2C_River_Rouge_Plant%2C_1932_1_15_18_-whitneymuseum_%2839273167440%29.jpg/960px-Charles_Sheeler%2C_River_Rouge_Plant%2C_1932_1_15_18_-whitneymuseum_%2839273167440%29.jpg",
+          "title": "Charles Sheeler, River Rouge Plant, 1932 1 15 18 -whitneymuseum (39273167440)",
+          "description": "Charles Sheeler, River Rouge Plant, 1932 1/15/18 #whitneymuseum",
+          "date": "Taken on 15 January 2018, 11:24",
+          "license": "Public domain",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3ACharles%20Sheeler%2C%20River%20Rouge%20Plant%2C%201932%201%2015%2018%20-whitneymuseum%20(39273167440).jpg"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Suburbs_of_the_Detroit_city_03.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Suburbs_of_the_Detroit_city_03.jpg/960px-Suburbs_of_the_Detroit_city_03.jpg",
+          "title": "Suburbs of the Detroit city 03",
+          "description": "A view of Detroit and suburbs, in the watershed of River Rouge, which flows in from the west past Ford's famous River Rouge Complex, a dark area that stands out in most of the shots in this series. The city of Dearborn is at the center. The Detroit River and Windsor are on the right.",
+          "date": "2011-03-02 15:21:04",
+          "license": "CC BY 2.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3ASuburbs%20of%20the%20Detroit%20city%2003.jpg"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Suburbs_of_the_Detroit_city_01.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Suburbs_of_the_Detroit_city_01.jpg/960px-Suburbs_of_the_Detroit_city_01.jpg",
+          "title": "Suburbs of the Detroit city 01",
+          "description": "A view of Detroit and Windsor. The River Rouge flows in from the west past Ford's famous River Rouge Complex, a dark area that stands out in most of the shots in this series. The city of Dearborn surrounds it. The Detroit River and Windsor are on the right.",
+          "date": "2011-03-02 15:21:17",
+          "license": "CC BY 2.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3ASuburbs%20of%20the%20Detroit%20city%2001.jpg"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Suburbs_of_the_Detroit_city_04.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Suburbs_of_the_Detroit_city_04.jpg/960px-Suburbs_of_the_Detroit_city_04.jpg",
+          "title": "Suburbs of the Detroit city 04",
+          "description": "A view of Detroit and suburbs, in the watershed of River Rouge, which flows in from the west past Ford's famous River Rouge Complex, a dark area that stands out in most of the shots in this series. The city of Dearborn is at the center. The Detroit River and Windsor are on the right.",
+          "date": "2011-03-02 15:20:30",
+          "license": "CC BY 2.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3ASuburbs%20of%20the%20Detroit%20city%2004.jpg"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Ford_Strikers_Riot.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Ford_Strikers_Riot.jpg/960px-Ford_Strikers_Riot.jpg",
+          "title": "Ford Strikers Riot",
+          "description": "Members of the United Auto Workers beat a \"strike breaker\" during a picket-line protest at the Ford River Rouge plant in Dearborn, Michigan. Winner of the 1942 Pulitzer Prize for Photography.",
+          "date": "Taken on 3 April 1941",
+          "license": "Public domain",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AFord%20Strikers%20Riot.jpg"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Ford_Strikers_Riot.png",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Ford_Strikers_Riot.png/960px-Ford_Strikers_Riot.png",
+          "title": "Ford Strikers Riot",
+          "description": "Members of the United Auto Workers beat a \"strike breaker\" during a picket-line protest at the Ford River Rouge plant in Dearborn, Michigan. Winner of the 1942 Pulitzer Prize for Photography.",
+          "date": "Taken on 3 April 1941",
+          "license": "Public domain",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AFord%20Strikers%20Riot.png"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/66/Workers_leaving_the_Ford_Rouge_plant_%28ca._1910%29.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/6/66/Workers_leaving_the_Ford_Rouge_plant_%28ca._1910%29.jpg",
+          "title": "Workers leaving the Ford Rouge plant (ca. 1910)",
+          "description": "",
+          "date": "2012-06-03 02:54:50",
+          "license": "Public domain",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AWorkers%20leaving%20the%20Ford%20Rouge%20plant%20(ca.%201910).jpg"
+        }
+      ]
+    },
+    {
+      "id": "ford-1956-glass-house",
+      "year_start": 1956,
+      "year_end": null,
+      "label": "Ford World Headquarters",
+      "city": "Dearborn",
+      "address": "One American Road, Dearborn, MI 48126",
+      "commons_category": "Ford Motor Company World Headquarters",
+      "aliases": [
+        "The Glass House",
+        "Glass House Dearborn",
+        "Ford Glass House",
+        "One American Road Dearborn",
+        "Ford Motor Company World Headquarters"
+      ],
+      "description": "Designed by Skidmore, Owings & Merrill and completed in 1956, Ford's Glass House is one of the landmark corporate headquarters buildings in American architectural history. The twelve-story glass curtain-wall tower rises from a manicured campus in Dearborn, commissioned by Henry Ford II as a symbol of postwar optimism and the company's industrial supremacy. The building's transparency — executives visible from the parking lot — was a deliberate philosophical statement.",
+      "images": [
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Ford_Headquarters%2C_Dearborn%2C_Michigan_with_Detroit_in_Background_%2814223941883%29.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Ford_Headquarters%2C_Dearborn%2C_Michigan_with_Detroit_in_Background_%2814223941883%29.jpg/960px-Ford_Headquarters%2C_Dearborn%2C_Michigan_with_Detroit_in_Background_%2814223941883%29.jpg",
+          "title": "Ford Headquarters, Dearborn, Michigan with Detroit in Background (14223941883)",
+          "description": "Aerial photograph of Dearborn, Michigan with downtown Detroit and Windsor, Canada in background. Ford World Headquarters is partially visible on far right, other Ford buildings visible throughout the image.",
+          "date": "2014-05-16 12:55",
+          "license": "CC BY-SA 2.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AFord%20Headquarters%2C%20Dearborn%2C%20Michigan%20with%20Detroit%20in%20Background%20(14223941883).jpg"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Ford_World_Headquarters%2C_1_American_Road%2C_Dearborn%2C_Michigan_-_panoramio.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Ford_World_Headquarters%2C_1_American_Road%2C_Dearborn%2C_Michigan_-_panoramio.jpg/960px-Ford_World_Headquarters%2C_1_American_Road%2C_Dearborn%2C_Michigan_-_panoramio.jpg",
+          "title": "Ford World Headquarters, 1 American Road, Dearborn, Michigan - panoramio",
+          "description": "Ford World Headquarters, 1 American Road, Dearborn, Michigan",
+          "date": "Taken on 25 October 2010",
+          "license": "CC BY 3.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AFord%20World%20Headquarters%2C%201%20American%20Road%2C%20Dearborn%2C%20Michigan%20-%20panoramio.jpg"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Downtown_Southfield%2C_Michigan_-_panoramio.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Downtown_Southfield%2C_Michigan_-_panoramio.jpg/960px-Downtown_Southfield%2C_Michigan_-_panoramio.jpg",
+          "title": "Downtown Southfield, Michigan - panoramio",
+          "description": "Ford Motor Company World Headquarters",
+          "date": "Taken on 8 December 2006",
+          "license": "CC BY 3.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3ADowntown%20Southfield%2C%20Michigan%20-%20panoramio.jpg"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Ford_Motor_Company_World_Headquarters_aerial_view_June_2025.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Ford_Motor_Company_World_Headquarters_aerial_view_June_2025.jpg/960px-Ford_Motor_Company_World_Headquarters_aerial_view_June_2025.jpg",
+          "title": "Ford Motor Company World Headquarters aerial view June 2025",
+          "description": "Oblique aerial view of Ford Motor Company World Headquarters campus in Dearborn, Michigan, USA",
+          "date": "18 June 2025 (according to <span lang=\"en\" dir=\"ltr\"><a href=\"https://en.wikipedia.org/wiki/Exif\" class=\"extiw\" title=\"en:Exif\">Exif</a></span> data)",
+          "license": "CC BY-SA 4.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AFord%20Motor%20Company%20World%20Headquarters%20aerial%20view%20June%202025.jpg"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Ford_World_Headquarters_from_sidewalk%2C_against_sun.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Ford_World_Headquarters_from_sidewalk%2C_against_sun.jpg/960px-Ford_World_Headquarters_from_sidewalk%2C_against_sun.jpg",
+          "title": "Ford World Headquarters from sidewalk, against sun",
+          "description": "Exterior of the new Ford World Headquarters in Dearborn, Michigan, United States, seen the day after its grand opening.",
+          "date": "2025-11-17 13:57:20",
+          "license": "CC BY 4.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AFord%20World%20Headquarters%20from%20sidewalk%2C%20against%20sun.jpg"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Ford_World_Headquarters_under_clouds%2C_from_parking_lot.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Ford_World_Headquarters_under_clouds%2C_from_parking_lot.jpg/960px-Ford_World_Headquarters_under_clouds%2C_from_parking_lot.jpg",
+          "title": "Ford World Headquarters under clouds, from parking lot",
+          "description": "Exterior of the new Ford World Headquarters in Dearborn, Michigan.",
+          "date": "2025-11-29 08:15:54",
+          "license": "CC BY-SA 4.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AFord%20World%20Headquarters%20under%20clouds%2C%20from%20parking%20lot.jpg"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Ford_World_Headquarters_at_night%2C_from_parking_lot.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Ford_World_Headquarters_at_night%2C_from_parking_lot.jpg/960px-Ford_World_Headquarters_at_night%2C_from_parking_lot.jpg",
+          "title": "Ford World Headquarters at night, from parking lot",
+          "description": "Exterior of the new Ford World Headquarters in Dearborn, Michigan.",
+          "date": "2025-11-25 21:56:38",
+          "license": "CC BY-SA 4.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AFord%20World%20Headquarters%20at%20night%2C%20from%20parking%20lot.jpg"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Ford_World_Headquarters_under_clouds%2C_next_to_F-150%2C_from_parking_lot_%281%29.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Ford_World_Headquarters_under_clouds%2C_next_to_F-150%2C_from_parking_lot_%281%29.jpg/960px-Ford_World_Headquarters_under_clouds%2C_next_to_F-150%2C_from_parking_lot_%281%29.jpg",
+          "title": "Ford World Headquarters under clouds, next to F-150, from parking lot (1)",
+          "description": "Exterior of the new Ford World Headquarters in Dearborn, Michigan; in the foreground is a Ford F-150 pickup truck, the Ford Motor Company's most popular product.",
+          "date": "2025-11-29 07:52:24",
+          "license": "CC BY 4.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AFord%20World%20Headquarters%20under%20clouds%2C%20next%20to%20F-150%2C%20from%20parking%20lot%20(1).jpg"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Ford_World_Headquarters_under_clouds%2C_next_to_F-150%2C_from_parking_lot_%282%29.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Ford_World_Headquarters_under_clouds%2C_next_to_F-150%2C_from_parking_lot_%282%29.jpg/960px-Ford_World_Headquarters_under_clouds%2C_next_to_F-150%2C_from_parking_lot_%282%29.jpg",
+          "title": "Ford World Headquarters under clouds, next to F-150, from parking lot (2)",
+          "description": "Exterior of the new Ford World Headquarters in Dearborn, Michigan; in the foreground is a Ford F-150 pickup truck, the Ford Motor Company's most popular product.",
+          "date": "2025-11-29 07:57:21",
+          "license": "CC BY 4.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AFord%20World%20Headquarters%20under%20clouds%2C%20next%20to%20F-150%2C%20from%20parking%20lot%20(2).jpg"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Glass_house_philip_johnson_architecture.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Glass_house_philip_johnson_architecture.jpg/960px-Glass_house_philip_johnson_architecture.jpg",
+          "title": "Glass house philip johnson architecture",
+          "description": "The Glass House Visitors Center glass door located at 199 Elm Street, New Canaan, Connecticut.",
+          "date": "22 September 2007 (original upload date)",
+          "license": "CC BY 3.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AGlass%20house%20philip%20johnson%20architecture.jpg"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/72/The_Glass_House_-_geograph.org.uk_-_304119.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/7/72/The_Glass_House_-_geograph.org.uk_-_304119.jpg",
+          "title": "The Glass House - geograph.org.uk - 304119",
+          "description": "The Glass House Pub/bar on the St.Mark's development, originally called 'The Rat &amp; Parrot'.",
+          "date": "2007-01-01",
+          "license": "CC BY-SA 2.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AThe%20Glass%20House%20-%20geograph.org.uk%20-%20304119.jpg"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/The_Glass_House%2C_Fulham_02.JPG",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/The_Glass_House%2C_Fulham_02.JPG/960px-The_Glass_House%2C_Fulham_02.JPG",
+          "title": "The Glass House, Fulham 02",
+          "description": "The Glass House, Fulham",
+          "date": "2014-01-14 15:27:52",
+          "license": "CC BY-SA 3.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AThe%20Glass%20House%2C%20Fulham%2002.JPG"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/af/The_Glass_House%2C_Fulham_03.JPG",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/The_Glass_House%2C_Fulham_03.JPG/960px-The_Glass_House%2C_Fulham_03.JPG",
+          "title": "The Glass House, Fulham 03",
+          "description": "The Glass House, Fulham",
+          "date": "2014-01-14 15:28:13",
+          "license": "CC BY-SA 3.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AThe%20Glass%20House%2C%20Fulham%2003.JPG"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/98/The_Glass_House%2C_Fulham_01.JPG",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/The_Glass_House%2C_Fulham_01.JPG/960px-The_Glass_House%2C_Fulham_01.JPG",
+          "title": "The Glass House, Fulham 01",
+          "description": "The Glass House, Fulham",
+          "date": "2014-01-14 15:27:42",
+          "license": "CC BY-SA 3.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AThe%20Glass%20House%2C%20Fulham%2001.JPG"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/The_Glass_House%2C_Fulham_05.JPG",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/The_Glass_House%2C_Fulham_05.JPG/960px-The_Glass_House%2C_Fulham_05.JPG",
+          "title": "The Glass House, Fulham 05",
+          "description": "The Glass House, Fulham",
+          "date": "2014-01-14 15:29:21",
+          "license": "CC BY-SA 3.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AThe%20Glass%20House%2C%20Fulham%2005.JPG"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/20/The_Glass_House%2C_Fulham_04.JPG",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/The_Glass_House%2C_Fulham_04.JPG/960px-The_Glass_House%2C_Fulham_04.JPG",
+          "title": "The Glass House, Fulham 04",
+          "description": "The Glass House, Fulham",
+          "date": "14 January 2014, 15:28:42 (according to <span lang=\"en\" dir=\"ltr\"><a href=\"https://en.wikipedia.org/wiki/Exif\" class=\"extiw\" title=\"en:Exif\">Exif</a></span> data)",
+          "license": "CC BY-SA 3.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AThe%20Glass%20House%2C%20Fulham%2004.JPG"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Philip_Johnson_Glass_House_The_House.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Philip_Johnson_Glass_House_The_House.jpg/960px-Philip_Johnson_Glass_House_The_House.jpg",
+          "title": "Philip Johnson Glass House The House",
+          "description": "These photos were taken in July, 2018 on a 100 F. day.    The main glass house is shown, as well as interior details and other properties on the building.   The brick house was used for his private needs.   Philip Johnson's Glass House is still considered to be the height of modern residential architecture.  Because of the many unanticipated problems in the design (1/4\" thick glass initially, easily broken; his failure to design barriers between wet and dry places, which lead to mildew, mold and decay; and his use of flat roofs in the snowy Connecticut climate, roofs. leaks, mold and mildew made several of the buildings unfit for habitation.   The brick house is closed to visitors because of extreme mildew problems; the bunker, which holds billions of dollars worth of art work given to him by modern artists from the 1960's through his death, is only partially accessible.   \nThe swimming pool, which is just outside the Glass House, is supposed to be shaped to resemble a martini glass, one of Johnson's favorite cocktails.    \nThe hundred plus acre estate was mostly used as a weekend getaway for Johnson and his long-time companion     They entertained lavishly, and had many friends in the modern art world.   As he aged, Johnson was not afraid to embrace the avant-garde.    He invited Lou Reed and ensemble to play at a weekend gathering.    He was friends with Andy Warhol, Frank Stella, Cindy Sherman,  Jasper Johns, Jeff Koons and Sol LeWitt, among others.   \n\nWas the heating bill outrageous?    No numbers were given by the guide, but she indicated it indeed cost a great deal to heat the glass building, even after modern, thermoefficient glass was installed.",
+          "date": "2018-07-09 15:13:37",
+          "license": "CC BY-SA 4.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3APhilip%20Johnson%20Glass%20House%20The%20House.jpg"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Philip_Johnson_Glass_House_Bunker_for_Artworks.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Philip_Johnson_Glass_House_Bunker_for_Artworks.jpg/960px-Philip_Johnson_Glass_House_Bunker_for_Artworks.jpg",
+          "title": "Philip Johnson Glass House Bunker for Artworks",
+          "description": "In striking contrast to the Glass House, Johnson built an underground bunker in which he stored and exhibited his collection of modern art.    In 2018 dollars, the collection is worth billions of dollars.  \nUnlike most architects, Johnson had little concern for engineering problems that plagued all the buildings on his vacation property.    The bunker is quite large, but only a small space is open to visitors.    Leaks in the bunker led to mold, mildew, and even the destruction of some of his irreplaceable paintings and artworks.    \n\nIt's worth nothing this was built in the 1950's, at the height of cold war fears, when having a bunker was commonly discussed as a way to survive the atom bomb.   There's no indication that Johnson built the bunker for this purpose, although it's hard to imagine he was not aware of the fears of the national of nuclear attack.",
+          "date": "2018-07-09 15:50:56",
+          "license": "CC BY-SA 4.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3APhilip%20Johnson%20Glass%20House%20Bunker%20for%20Artworks.jpg"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Philip_Johnson_Glass_House_Entry_Gates.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Philip_Johnson_Glass_House_Entry_Gates.jpg/960px-Philip_Johnson_Glass_House_Entry_Gates.jpg",
+          "title": "Philip Johnson Glass House Entry Gates",
+          "description": "Many people, upon viewing ONLY the Glass House, are immediately concerned with privacy.    Johnson had these impressive obelisks of stone installed at the front gate.  They are some distance from the houses, to provide a measure of protection against unwanted or uninvited visitors.    The terrain of his estate sloped steeply downhill to a pond,now eutrophied.",
+          "date": "2018-07-09 14:56:29",
+          "license": "CC BY-SA 4.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3APhilip%20Johnson%20Glass%20House%20Entry%20Gates.jpg"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/The_Glass_House%2C_Lal_Bagh_Botanical_Gardens%2C_north_exposure_%2801%29.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/The_Glass_House%2C_Lal_Bagh_Botanical_Gardens%2C_north_exposure_%2801%29.jpg/960px-The_Glass_House%2C_Lal_Bagh_Botanical_Gardens%2C_north_exposure_%2801%29.jpg",
+          "title": "The Glass House, Lal Bagh Botanical Gardens, north exposure (01)",
+          "description": "The Glass House, Lal Bagh Botanical Gardens, Mavalli, Bangalore, Karnataka, India.",
+          "date": "Taken on 19 June 2019, 19:53:22",
+          "license": "CC BY-SA 4.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AThe%20Glass%20House%2C%20Lal%20Bagh%20Botanical%20Gardens%2C%20north%20exposure%20(01).jpg"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Glass_House_Mountains%2C_Queensland%2C_Australia.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Glass_House_Mountains%2C_Queensland%2C_Australia.jpg/960px-Glass_House_Mountains%2C_Queensland%2C_Australia.jpg",
+          "title": "Glass House Mountains, Queensland, Australia",
+          "description": "A view of the Glass House Mountains, Queensland, Australia.",
+          "date": "2022-06-05 13:12:21",
+          "license": "CC BY-SA 4.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AGlass%20House%20Mountains%2C%20Queensland%2C%20Australia.jpg"
+        },
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Advertising_land_sale_in_Glass_House_Mountains_under_the_title_%22Pineapple_Farms_Beerwah%22%2C_1903.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Advertising_land_sale_in_Glass_House_Mountains_under_the_title_%22Pineapple_Farms_Beerwah%22%2C_1903.jpg/960px-Advertising_land_sale_in_Glass_House_Mountains_under_the_title_%22Pineapple_Farms_Beerwah%22%2C_1903.jpg",
+          "title": "Advertising land sale in Glass House Mountains under the title \"Pineapple Farms Beerwah\", 1903",
+          "description": "The name Beerwah here refers to the parish of Beerwah, not the present-day town of Beerwah. The land sale is for land in the present-day town of Glass House Mountains (the Glass House Mountains railway station is shown on the map). Although unnamed on the map, the streets shown on the map are the present-day Saraha Road, Buzaki Road, and Coonowrin Road.",
+          "date": "1903",
+          "license": "CC BY 2.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AAdvertising%20land%20sale%20in%20Glass%20House%20Mountains%20under%20the%20title%20%22Pineapple%20Farms%20Beerwah%22%2C%201903.jpg"
+        }
+      ]
+    }
+  ]
+}

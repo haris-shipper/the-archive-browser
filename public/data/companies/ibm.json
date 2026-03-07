@@ -1,0 +1,69 @@
+{
+  "company": "IBM",
+  "slug": "ibm",
+  "founded": 1911,
+  "industry": "Technology / Computing",
+  "region": "us",
+  "wikidata": "Q37156",
+  "entries": [
+    {
+      "id": "ibm-1911-endicott",
+      "year_start": 1911,
+      "year_end": 1964,
+      "label": "IBM Endicott Campus",
+      "city": "Endicott",
+      "address": "North Street, Endicott, NY",
+      "commons_category": null,
+      "aliases": [
+        "Computing-Tabulating-Recording Company",
+        "IBM Endicott",
+        "International Business Machines Endicott"
+      ],
+      "description": "IBM originated as the Computing-Tabulating-Recording Company (CTR) in Endicott, New York, where Thomas Watson Sr. built the company into a global enterprise. The Endicott campus served as IBM's primary manufacturing and executive base for the first half of the company's existence, with sprawling industrial buildings along North Street. IBM formally renamed itself from CTR in 1924.",
+      "images": []
+    },
+    {
+      "id": "ibm-1938-590-madison",
+      "year_start": 1938,
+      "year_end": 1964,
+      "label": "590 Madison Avenue",
+      "city": "New York City",
+      "address": "590 Madison Avenue, New York City, NY",
+      "commons_category": null,
+      "aliases": [
+        "IBM Building New York",
+        "590 Madison Ave IBM",
+        "International Business Machines Building Manhattan"
+      ],
+      "description": "IBM's flagship Manhattan office and primary executive headquarters under Thomas Watson Sr. and Jr., occupying a prominent tower at 590 Madison Avenue in Midtown. This address served as the face of IBM's corporate identity through the postwar boom years before the move to Armonk.",
+      "images": []
+    },
+    {
+      "id": "ibm-1964-armonk",
+      "year_start": 1964,
+      "year_end": null,
+      "label": "IBM Corporate Headquarters",
+      "city": "Armonk",
+      "address": "1 New Orchard Road, Armonk, NY 10504",
+      "commons_category": "IBM corporate campus",
+      "aliases": [
+        "IBM Armonk",
+        "IBM World Headquarters",
+        "IBM CHQ"
+      ],
+      "description": "IBM's current world headquarters, a modernist campus in the town of North Castle designed under the direction of architect Eliot Noyes. IBM moved here from Manhattan in 1964, establishing a campus model that became influential in corporate architecture. The low-profile concrete and glass buildings are set into the Westchester County landscape.",
+      "images": [
+        {
+          "source": "wikimedia",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/IBM_CHQ_-_Oct_2014.jpg",
+          "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/IBM_CHQ_-_Oct_2014.jpg/960px-IBM_CHQ_-_Oct_2014.jpg",
+          "title": "IBM CHQ - Oct 2014",
+          "description": "IBM Corporate Headquarters in Armonk, NY, USA",
+          "date": "2014-10",
+          "license": "CC BY-SA 4.0",
+          "commons_url": "https://commons.wikimedia.org/wiki/File%3AIBM%20CHQ%20-%20Oct%202014.jpg"
+        }
+      ]
+    }
+  ]
+}
