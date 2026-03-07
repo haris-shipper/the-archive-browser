@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef, useMemo } from 'react'
 import Nav from '../components/Nav.jsx'
 import { useTerminal } from '../context/TerminalContext.jsx'
+import { useMobile } from '../hooks/useMobile.js'
+import MobileSwipeView from '../components/MobileSwipeView.jsx'
 
 // ─── Layout constants ─────────────────────────────────────────────────────────
 const COLS        = 7
@@ -108,7 +110,7 @@ function DetailView({ doc, onClose }) {
     }}>
       <div onClick={e => e.stopPropagation()} style={{
         display: 'flex', gap: 56, alignItems: 'flex-start',
-        padding: 48, maxWidth: 840, width: '100%',
+        padding: 48, maxWidth: 1300, width: '100%',
       }}>
 
         {/* poster image */}
@@ -117,7 +119,7 @@ function DetailView({ doc, onClose }) {
             <img src={src} alt=""
               onLoad={() => setImgLoaded(true)}
               style={{
-                display: 'block', width: 240, height: 320,
+                display: 'block', width: 480, height: 620,
                 objectFit: 'contain', objectPosition: 'top center',
                 opacity: imgLoaded ? 1 : 0, transition: 'opacity 0.4s ease',
               }}
@@ -215,6 +217,12 @@ function DetailView({ doc, onClose }) {
   )
 }
 
+// ─── Terminal palette ─────────────────────────────────────────────────────────
+const T = {
+  bg: '#000', bright: '#a0e060', mid: '#507830', dim: '#2a4018',
+  border: '#192e10', hover: 'rgba(100,200,50,0.07)', F: '"IBM Plex Mono", monospace',
+}
+
 // ─── Terminal detail ──────────────────────────────────────────────────────────
 function TerminalPosterDetail({ doc, onClose }) {
   const id  = doc['artifact.defaultMediaIdentifier']
@@ -247,85 +255,47 @@ function TerminalPosterDetail({ doc, onClose }) {
   ].filter(([, v]) => v)
 
   return (
-    <div onClick={onClose} style={{
-      position: 'fixed', inset: 0, zIndex: 1000,
-      background: '#000', display: 'flex', flexDirection: 'column',
-    }}>
-      <div style={{ borderBottom: '1px solid #fff', flexShrink: 0 }}>
-        <div style={{
-          padding: '0 20px', height: 42,
-          display: 'flex', alignItems: 'center',
-          borderBottom: '1px solid rgba(255,255,255,0.1)',
-        }}>
-          <span style={{ fontFamily: F, fontSize: 9, letterSpacing: '0.12em', color: '#fff' }}>
-            POSTERS · OBJECT REPORT
-          </span>
-          <span style={{ fontFamily: F, fontSize: 8, color: 'rgba(255,255,255,0.3)', marginLeft: 24, letterSpacing: '0.06em' }}>
-            REF: {catalogId}
-          </span>
-          <span style={{ marginLeft: 'auto', fontFamily: F, fontSize: 7.5, color: 'rgba(255,255,255,0.25)', letterSpacing: '0.1em' }}>
-            ◼ RECORD ACTIVE · [ESC] CLOSE
-          </span>
+    <div onClick={onClose} style={{ position: 'fixed', inset: 0, zIndex: 1000, background: T.bg, display: 'flex', flexDirection: 'column' }}>
+      <div style={{ borderBottom: `2px solid ${T.bright}`, flexShrink: 0 }}>
+        <div style={{ padding: '0 20px', height: 40, display: 'flex', alignItems: 'center', gap: 20, borderBottom: `1px solid ${T.border}` }}>
+          <span style={{ fontFamily: T.F, fontSize: 9, letterSpacing: '0.12em', color: T.bright }}>POSTERS · OBJECT REPORT</span>
+          <span style={{ fontFamily: T.F, fontSize: 8, color: T.mid, letterSpacing: '0.06em' }}>REF: {catalogId || '—'}</span>
+          <span style={{ marginLeft: 'auto', fontFamily: T.F, fontSize: 7.5, color: T.dim, letterSpacing: '0.1em' }}>● RECORD OPEN · [ESC] BACK</span>
         </div>
-        <div style={{ padding: '7px 20px', display: 'flex', justifyContent: 'space-between' }}>
-          <span style={{ fontFamily: F, fontSize: 7.5, color: 'rgba(255,255,255,0.22)', letterSpacing: '0.08em' }}>
-            SRC: DIGITALTMUSEUM / DIMU.ORG
-          </span>
-          <span style={{ fontFamily: F, fontSize: 7.5, color: 'rgba(255,255,255,0.22)', letterSpacing: '0.08em' }}>
-            TYPE: POSTER · AFFISCH
-          </span>
+        <div style={{ padding: '6px 20px', display: 'flex', justifyContent: 'space-between' }}>
+          <span style={{ fontFamily: T.F, fontSize: 7, color: T.dim, letterSpacing: '0.08em' }}>SRC: DIGITALTMUSEUM / DIMU.ORG</span>
+          <span style={{ fontFamily: T.F, fontSize: 7, color: T.dim, letterSpacing: '0.08em' }}>TYPE: POSTER · AFFISCH</span>
         </div>
       </div>
-
       <div onClick={e => e.stopPropagation()} style={{ display: 'flex', flex: 1, overflow: 'hidden' }}>
-        <div style={{
-          width: 380, flexShrink: 0,
-          borderRight: '1px solid rgba(255,255,255,0.1)',
-          overflowY: 'auto', display: 'flex', flexDirection: 'column',
-        }}>
+        <div style={{ width: 360, flexShrink: 0, borderRight: `1px solid ${T.border}`, overflowY: 'auto', display: 'flex', flexDirection: 'column' }}>
           {(title || desc) && (
-            <div style={{ padding: '20px 24px 18px', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
-              {title && <p style={{ fontFamily: F, fontSize: 12, color: '#fff', lineHeight: 1.5, margin: '0 0 10px' }}>{title}</p>}
-              {desc && <p style={{ fontFamily: F, fontSize: 8.5, color: 'rgba(255,255,255,0.5)', lineHeight: 1.6, margin: 0 }}>{desc}</p>}
+            <div style={{ padding: '18px 22px 16px', borderBottom: `1px solid ${T.border}` }}>
+              {title && <p style={{ fontFamily: T.F, fontSize: 13, color: T.bright, lineHeight: 1.5, margin: '0 0 8px' }}>{title}</p>}
+              {desc && <p style={{ fontFamily: T.F, fontSize: 8, color: T.mid, lineHeight: 1.6, margin: 0 }}>{desc}</p>}
             </div>
           )}
           {rows.map(([label, value]) => (
-            <div key={label} style={{
-              display: 'flex',
-              borderBottom: '1px solid rgba(255,255,255,0.06)',
-              padding: '10px 24px',
-            }}>
-              <span style={{ fontFamily: F, fontSize: 7.5, color: 'rgba(255,255,255,0.3)', letterSpacing: '0.1em', width: 100, flexShrink: 0, paddingTop: 2 }}>{label}</span>
-              <span style={{ fontFamily: F, fontSize: 8.5, color: 'rgba(255,255,255,0.8)', letterSpacing: '0.03em', lineHeight: 1.5 }}>{value}</span>
+            <div key={label} style={{ display: 'flex', borderBottom: `1px solid ${T.border}`, padding: '9px 22px' }}>
+              <span style={{ fontFamily: T.F, fontSize: 7, color: T.dim, letterSpacing: '0.1em', width: 90, flexShrink: 0, paddingTop: 2 }}>{label}</span>
+              <span style={{ fontFamily: T.F, fontSize: 8.5, color: T.mid, letterSpacing: '0.03em', lineHeight: 1.5 }}>{value}</span>
             </div>
           ))}
           {uniqueId && (
-            <div style={{ padding: '16px 24px', marginTop: 'auto', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
-              <a
-                href={`https://digitaltmuseum.se/${uniqueId}`}
-                target="_blank" rel="noreferrer"
-                style={{
-                  fontFamily: F, fontSize: 7.5, color: '#fff',
-                  letterSpacing: '0.1em',
-                  textDecoration: 'none', borderBottom: '1px solid rgba(255,255,255,0.3)',
-                  paddingBottom: 2,
-                }}
-              >
+            <div style={{ padding: '14px 22px', marginTop: 'auto', borderTop: `1px solid ${T.border}` }}>
+              <a href={`https://digitaltmuseum.se/${uniqueId}`} target="_blank" rel="noreferrer"
+                style={{ fontFamily: T.F, fontSize: 7.5, color: T.bright, letterSpacing: '0.1em', textDecoration: 'none', borderBottom: `1px solid ${T.mid}`, paddingBottom: 2 }}>
                 ↗ OPEN IN DIGITALTMUSEUM
               </a>
             </div>
           )}
         </div>
-
-        <div style={{
-          flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center',
-          background: '#000', position: 'relative',
-        }}>
-          <span style={{ position: 'absolute', top: 16, left: 16, fontFamily: F, fontSize: 10, color: 'rgba(255,255,255,0.1)', lineHeight: 1 }}>┌</span>
-          <span style={{ position: 'absolute', top: 16, right: 16, fontFamily: F, fontSize: 10, color: 'rgba(255,255,255,0.1)', lineHeight: 1 }}>┐</span>
-          <span style={{ position: 'absolute', bottom: 16, left: 16, fontFamily: F, fontSize: 10, color: 'rgba(255,255,255,0.1)', lineHeight: 1 }}>└</span>
-          <span style={{ position: 'absolute', bottom: 16, right: 16, fontFamily: F, fontSize: 10, color: 'rgba(255,255,255,0.1)', lineHeight: 1 }}>┘</span>
-          {src && <img src={src} alt="" style={{ maxWidth: 'calc(100% - 64px)', maxHeight: 'calc(100% - 64px)', objectFit: 'contain', display: 'block' }} />}
+        <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', background: T.bg, position: 'relative' }}>
+          <span style={{ position: 'absolute', top: 14, left: 14, fontFamily: T.F, fontSize: 11, color: T.border, lineHeight: 1 }}>┌</span>
+          <span style={{ position: 'absolute', top: 14, right: 14, fontFamily: T.F, fontSize: 11, color: T.border, lineHeight: 1 }}>┐</span>
+          <span style={{ position: 'absolute', bottom: 14, left: 14, fontFamily: T.F, fontSize: 11, color: T.border, lineHeight: 1 }}>└</span>
+          <span style={{ position: 'absolute', bottom: 14, right: 14, fontFamily: T.F, fontSize: 11, color: T.border, lineHeight: 1 }}>┘</span>
+          {src && <img src={src} alt="" style={{ maxWidth: 'calc(100% - 56px)', maxHeight: 'calc(100% - 56px)', objectFit: 'contain', display: 'block' }} />}
         </div>
       </div>
     </div>
@@ -334,75 +304,28 @@ function TerminalPosterDetail({ doc, onClose }) {
 
 // ─── Terminal gallery card ─────────────────────────────────────────────────────
 function TerminalPosterCard({ doc, index, onSelect }) {
-  const id  = doc['artifact.defaultMediaIdentifier']
-  const src = id ? imgUrl(id, 300) : null
+  const id    = doc['artifact.defaultMediaIdentifier']
+  const src   = id ? imgUrl(id, 300) : null
   const title = doc['artifact.ingress.title'] || ''
   const museum = doc['identifier.owner'] || ''
   const [loaded, setLoaded] = useState(false)
-  const F = '"IBM Plex Mono", monospace'
-  const col = (index % 5) + 1
-  const row = String.fromCharCode(65 + Math.floor(index / 5) % 26)
+  const [hov, setHov] = useState(false)
 
   return (
-    <div
-      onClick={() => onSelect(doc)}
-      style={{ display: 'flex', flexDirection: 'column', background: '#000', cursor: 'pointer' }}
-      onMouseEnter={e => { e.currentTarget.style.outline = '1px solid rgba(255,255,255,0.7)'; e.currentTarget.style.zIndex = '1' }}
-      onMouseLeave={e => { e.currentTarget.style.outline = 'none'; e.currentTarget.style.zIndex = '0' }}
-    >
-      {/* Top strip */}
-      <div style={{
-        display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-        padding: '5px 7px',
-        borderBottom: '1px solid rgba(255,255,255,0.07)',
-      }}>
-        <span style={{ fontFamily: F, fontSize: 7, color: 'rgba(255,255,255,0.4)', letterSpacing: '0.07em' }}>
+    <div onClick={() => onSelect(doc)} onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}
+      style={{ display: 'flex', flexDirection: 'column', background: T.bg, cursor: 'pointer', outline: hov ? `1px solid ${T.bright}` : `1px solid ${T.border}`, transition: 'outline-color 0.12s' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', padding: '4px 8px', borderBottom: `1px solid ${T.border}` }}>
+        <span style={{ fontFamily: T.F, fontSize: 7, color: hov ? T.bright : T.mid, letterSpacing: '0.1em', transition: 'color 0.1s' }}>
           {String(index + 1).padStart(3, '0')}
         </span>
-        <span style={{ fontFamily: F, fontSize: 7, color: 'rgba(255,255,255,0.15)', letterSpacing: '0.04em' }}>
-          [{row}{col}]
-        </span>
       </div>
-
-      {/* Portrait image area */}
-      <div style={{
-        aspectRatio: '3/4',
-        display: 'flex', alignItems: 'center', justifyContent: 'center',
-        padding: 10,
-        background: loaded ? '#000' : 'rgba(255,255,255,0.015)',
-        position: 'relative',
-      }}>
-        {!loaded && (
-          <span style={{ position: 'absolute', fontFamily: F, fontSize: 6, color: 'rgba(255,255,255,0.15)', letterSpacing: '0.1em' }}>···</span>
-        )}
-        {src && (
-          <img
-            src={src} alt=""
-            onLoad={() => setLoaded(true)}
-            style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', opacity: loaded ? 1 : 0, display: 'block' }}
-          />
-        )}
+      <div style={{ aspectRatio: '3/4', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 8, background: loaded ? T.bg : T.hover, position: 'relative' }}>
+        {!loaded && <span style={{ position: 'absolute', fontFamily: T.F, fontSize: 8, color: T.dim, letterSpacing: '0.3em' }}>···</span>}
+        {src && <img src={src} alt="" onLoad={() => setLoaded(true)} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', opacity: loaded ? 1 : 0, display: 'block' }} />}
       </div>
-
-      {/* Bottom strip: title + museum */}
-      <div style={{ padding: '5px 7px', borderTop: '1px solid rgba(255,255,255,0.07)' }}>
-        <span style={{
-          fontFamily: F, fontSize: 6.5, color: 'rgba(255,255,255,0.55)',
-          letterSpacing: '0.02em', display: 'block',
-          overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
-        }}>
-          {title || '—'}
-        </span>
-        {museum && (
-          <span style={{
-            fontFamily: F, fontSize: 6, color: 'rgba(255,255,255,0.2)',
-            letterSpacing: '0.04em', display: 'block',
-            overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
-            marginTop: 2,
-          }}>
-            {museum}
-          </span>
-        )}
+      <div style={{ padding: '4px 8px', borderTop: `1px solid ${T.border}` }}>
+        <span style={{ fontFamily: T.F, fontSize: 6.5, color: hov ? T.bright : T.mid, letterSpacing: '0.02em', display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', transition: 'color 0.1s' }}>{title || '—'}</span>
+        {museum && <span style={{ fontFamily: T.F, fontSize: 6, color: T.dim, display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', marginTop: 2 }}>{museum}</span>}
       </div>
     </div>
   )
@@ -411,81 +334,91 @@ function TerminalPosterCard({ doc, index, onSelect }) {
 // ─── Terminal gallery ─────────────────────────────────────────────────────────
 function TerminalPosters({ posters, loading }) {
   const [selected, setSelected] = useState(null)
-  const F = '"IBM Plex Mono", monospace'
+  const [query, setQuery] = useState('')
+  const inputRef = useRef(null)
+
+  const filtered = query.trim()
+    ? posters.filter(d => {
+        const q = query.toLowerCase()
+        return (d['artifact.ingress.title'] || '').toLowerCase().includes(q) ||
+               (d['identifier.owner'] || '').toLowerCase().includes(q)
+      })
+    : posters
+
+  useEffect(() => {
+    const h = e => { if (e.key === 'Escape' && !selected) { setQuery(''); inputRef.current?.focus() } }
+    window.addEventListener('keydown', h)
+    return () => window.removeEventListener('keydown', h)
+  }, [selected])
 
   return (
-    <div style={{ position: 'fixed', inset: 0, background: '#000', color: '#fff', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ position: 'fixed', inset: 0, background: T.bg, color: T.bright, display: 'flex', flexDirection: 'column' }}>
       <Nav />
-
-      {/* System header */}
-      <div style={{ marginTop: 42, borderBottom: '1px solid #fff', flexShrink: 0 }}>
-        <div style={{
-          padding: '10px 20px',
-          borderBottom: '1px solid rgba(255,255,255,0.1)',
-          display: 'flex', alignItems: 'center',
-        }}>
-          <span style={{ fontFamily: F, fontSize: 9, color: '#fff', letterSpacing: '0.12em' }}>
-            ARCHIVE BROWSER · POSTERS · GALLERY VIEW
-          </span>
-          <div style={{ marginLeft: 'auto', display: 'flex', gap: 24 }}>
-            <span style={{ fontFamily: F, fontSize: 7.5, color: 'rgba(255,255,255,0.4)', letterSpacing: '0.1em' }}>
-              {loading ? '— REC' : `${posters.length} REC`}
+      <div style={{ marginTop: 40, borderBottom: `2px solid ${T.bright}`, flexShrink: 0 }}>
+        <div style={{ padding: '8px 20px', borderBottom: `1px solid ${T.border}`, display: 'flex', alignItems: 'center' }}>
+          <span style={{ fontFamily: T.F, fontSize: 9, color: T.bright, letterSpacing: '0.12em' }}>POSTERS · DIGITALTMUSEUM</span>
+          <div style={{ marginLeft: 'auto', display: 'flex', gap: 20, alignItems: 'center' }}>
+            <span style={{ fontFamily: T.F, fontSize: 7.5, color: loading ? T.dim : T.mid, letterSpacing: '0.1em' }}>
+              {loading ? '◌ INDEXING...' : `◼ ${posters.length} RECORDS`}
             </span>
-            <span style={{ fontFamily: F, fontSize: 7.5, color: 'rgba(255,255,255,0.4)', letterSpacing: '0.1em' }}>
-              {loading ? '◌ LOADING' : '◼ INDEXED'}
-            </span>
+            {!loading && query && <span style={{ fontFamily: T.F, fontSize: 7.5, color: T.bright, letterSpacing: '0.1em' }}>{filtered.length} MATCH</span>}
           </div>
         </div>
-        <div style={{ padding: '7px 20px', display: 'flex', justifyContent: 'space-between' }}>
-          <span style={{ fontFamily: F, fontSize: 7.5, color: 'rgba(255,255,255,0.25)', letterSpacing: '0.08em' }}>
-            SRC: DIGITALTMUSEUM · DIMU.ORG · NORDIC MUSEUM NETWORK
-          </span>
-          <span style={{ fontFamily: F, fontSize: 7.5, color: 'rgba(255,255,255,0.25)', letterSpacing: '0.08em' }}>
-            LIC: CC-BY · CC-BY-SA · CC0 · PDM
-          </span>
+        <div style={{ display: 'flex', alignItems: 'center', padding: '0 20px', borderBottom: `1px solid ${T.border}`, height: 34 }}>
+          <span style={{ fontFamily: T.F, fontSize: 10, color: T.mid, marginRight: 10, lineHeight: 1 }}>›</span>
+          <input ref={inputRef} type="text" placeholder="FILTER BY TITLE OR MUSEUM..." value={query} onChange={e => setQuery(e.target.value)}
+            style={{ flex: 1, background: 'none', border: 'none', outline: 'none', fontFamily: T.F, fontSize: 8.5, color: T.bright, letterSpacing: '0.08em', caretColor: T.bright }} />
+          {query && <button onClick={() => setQuery('')} style={{ fontFamily: T.F, fontSize: 7.5, color: T.dim, background: 'none', border: 'none', cursor: 'pointer', letterSpacing: '0.1em' }}>[CLR]</button>}
         </div>
       </div>
-
-      {/* Gallery grid — scrollable */}
       <div style={{ overflowY: 'auto', flex: 1 }}>
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(5, 1fr)',
-          gap: '1px',
-          background: 'rgba(255,255,255,0.07)',
-          padding: '1px',
-        }}>
-          {posters.map((doc, i) => (
-            <TerminalPosterCard key={doc['artifact.uuid']} doc={doc} index={i} onSelect={setSelected} />
-          ))}
-        </div>
+        {filtered.length === 0 && !loading ? (
+          <div style={{ padding: 40, textAlign: 'center', fontFamily: T.F, fontSize: 8.5, color: T.dim, letterSpacing: '0.1em' }}>NO RECORDS MATCH "{query}"</div>
+        ) : (
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '1px', background: T.border }}>
+            {filtered.map((doc, i) => <TerminalPosterCard key={doc['artifact.uuid']} doc={doc} index={i} onSelect={setSelected} />)}
+          </div>
+        )}
       </div>
-
-      {/* Status bar */}
-      <div style={{
-        borderTop: '1px solid rgba(255,255,255,0.12)',
-        padding: '7px 20px',
-        display: 'flex', alignItems: 'center', gap: 20,
-        flexShrink: 0,
-      }}>
-        <span style={{ fontFamily: F, fontSize: 7.5, color: 'rgba(255,255,255,0.25)', letterSpacing: '0.1em' }}>[SCROLL] NAVIGATE</span>
-        <span style={{ fontFamily: F, fontSize: 8, color: 'rgba(255,255,255,0.1)' }}>│</span>
-        <span style={{ fontFamily: F, fontSize: 7.5, color: 'rgba(255,255,255,0.25)', letterSpacing: '0.1em' }}>[CLICK] OPEN RECORD</span>
-        <span style={{ fontFamily: F, fontSize: 8, color: 'rgba(255,255,255,0.1)' }}>│</span>
-        <span style={{ fontFamily: F, fontSize: 7.5, color: 'rgba(255,255,255,0.25)', letterSpacing: '0.1em' }}>[T] TOGGLE MODE</span>
-        <span style={{ marginLeft: 'auto', fontFamily: F, fontSize: 7.5, color: 'rgba(255,255,255,0.18)', letterSpacing: '0.08em' }}>
-          {loading ? '— / — RECORDS' : `${posters.length}/${posters.length} RECORDS DISPLAYED`}
+      <div style={{ borderTop: `1px solid ${T.border}`, padding: '5px 20px', display: 'flex', alignItems: 'center', gap: 20, flexShrink: 0 }}>
+        <span style={{ fontFamily: T.F, fontSize: 7, color: T.dim, letterSpacing: '0.1em' }}>[SCROLL] BROWSE</span>
+        <span style={{ fontFamily: T.F, fontSize: 7, color: T.border }}>│</span>
+        <span style={{ fontFamily: T.F, fontSize: 7, color: T.dim, letterSpacing: '0.1em' }}>[CLICK] OPEN RECORD</span>
+        <span style={{ fontFamily: T.F, fontSize: 7, color: T.border }}>│</span>
+        <span style={{ fontFamily: T.F, fontSize: 7, color: T.dim, letterSpacing: '0.1em' }}>[T] VISUAL MODE</span>
+        <span style={{ marginLeft: 'auto', fontFamily: T.F, fontSize: 7, color: T.mid, letterSpacing: '0.08em' }}>
+          {loading ? 'LOADING ARCHIVE...' : `${filtered.length} / ${posters.length} RECORDS`}
         </span>
       </div>
-
       {selected && <TerminalPosterDetail doc={selected} onClose={() => setSelected(null)} />}
     </div>
   )
 }
 
+// ─── Mobile adapter ───────────────────────────────────────────────────────────
+function MobilePosters({ posters, loading }) {
+  const items = posters.map(doc => {
+    const id = doc['artifact.defaultMediaIdentifier']
+    return {
+      id:       doc['artifact.uuid'],
+      imageUrl: imgUrl(id, 900),
+      title:    doc['artifact.ingress.title'] || '',
+      subtitle: doc['identifier.owner'] || 'Digitaltmuseum',
+      meta: [
+        { label: 'Date',    value: doc['artifact.ingress.production.toYear'] || doc['artifact.ingress.production.fromYear'] || '' },
+        { label: 'Catalog', value: doc['identifier.id'] || '' },
+        { label: 'License', value: (doc['artifact.ingress.license'] || []).join(', ') },
+      ].filter(r => r.value),
+      externalUrl: doc['artifact.uniqueId'] ? `https://digitaltmuseum.se/${doc['artifact.uniqueId']}` : null,
+    }
+  })
+  return <MobileSwipeView items={items} loading={loading} category="posters" />
+}
+
 // ─── Posters page ─────────────────────────────────────────────────────────────
 export default function Posters() {
   const { isTerminal } = useTerminal()
+  const isMobile = useMobile()
   const [posters,  setPosters]  = useState([])
   const [loading,  setLoading]  = useState(true)
   const [selected, setSelected] = useState(null)
@@ -568,6 +501,7 @@ export default function Posters() {
     return () => cancelAnimationFrame(rafRef.current)
   }, [])
 
+  if (isMobile)    return <MobilePosters posters={posters} loading={loading} />
   if (isTerminal) return <TerminalPosters posters={posters} loading={loading} />
 
   return (

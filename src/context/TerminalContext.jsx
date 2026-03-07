@@ -2,12 +2,15 @@ import { createContext, useContext, useState, useEffect, useCallback } from 'rea
 
 const Ctx = createContext({ isTerminal: false, toggle: () => {} })
 
+function isMobileDevice() { return window.innerWidth < 768 }
+
 export function TerminalProvider({ children }) {
   const [isTerminal, setIsTerminal] = useState(
-    () => localStorage.getItem('archive_mode') === 'terminal'
+    () => !isMobileDevice() && localStorage.getItem('archive_mode') === 'terminal'
   )
 
   const toggle = useCallback(() => {
+    if (isMobileDevice()) return  // terminal disabled on mobile
     setIsTerminal(v => {
       const next = !v
       localStorage.setItem('archive_mode', next ? 'terminal' : 'normal')

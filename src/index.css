@@ -2,15 +2,19 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  -webkit-tap-highlight-color: transparent;
 }
+
+/* Hide scrollbars globally for clean mobile look */
+::-webkit-scrollbar { display: none; }
 
 :root {
   --bg:           #111110;
   --bg2:          #191918;
   --border:       #2a2825;
   --text-primary: #e8e6e1;
-  --text-muted:   #8a8785;   /* secondary text — ~5:1 contrast */
-  --text-dim:     #565350;   /* labels, caps — ~3:1 contrast   */
+  --text-muted:   #aba9a5;   /* secondary text — ~8:1 contrast */
+  --text-dim:     #7c7a77;   /* labels, caps — ~5:1 contrast   */
   --font-sans:    'IBM Plex Sans',  sans-serif;
   --font-mono:    'IBM Plex Mono', monospace;
 }

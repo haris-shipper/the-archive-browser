@@ -1,79 +1,64 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useMemo } from 'react'
 import Nav from '../components/Nav.jsx'
 import { useRemovedBg } from '../components/useRemovedBg.js'
 import { useTerminal } from '../context/TerminalContext.jsx'
+import { useMobile } from '../hooks/useMobile.js'
+import MobileSwipeView from '../components/MobileSwipeView.jsx'
 
-// ─── 150 unique stamps — Gösta Bodmans Archive, S-TEK ────────────────────────
-const STAMPS = [
-  '02348wRzWvWN', '03348wRzWvWM', '019EBwjWsCaYF', '03347Tgmc81e', '02348wRzWvS4',
-  '019EBwErqB4nh', '019EBwErqAjcQ', '019EBwErqC5Jx', '019EBwErqAjJg', '019EBwErqB51u',
-  '019EBwErqB56P', '02347Tgmb7wp',  '019EBwErqCQZe', '019EBwErrdP7u', '019EBwErrdNy2',
-  '019EBwErqBQCG', '019EBwErqBQeh', '019EBwErqBjg7', '019EBwErqC5Jr', '019EBwErqAjcU',
-  '019EE6iyUf3Vq', '019EE6iyUf3M5', '019EE6iyUeiAs', '019EE6iyUeiAt', '019EE6iyUeiAm',
-  '02348wRy5HDT',  '019EE6iyUeiAo', '019EE6iyUeiFD', '019EE6iyUeiFG', '019EE6iyUeiQ4',
-  '019EE6iyUf3j5', '019EE6iyUf3aP', '019EE6iyUf3oc', '019EE6iyUei6P', '019EE6iyUf3ei',
-  '019EE6iyUf3od', '019EE6iyUf3t3', '019EE6iyUf3su', '019EE6iyUf3ob', '019EE6is639R1',
-  '019EE6is63A2R', '019EE6is639Va', '019EE6is63A2U', '019EE6is63V8B', '019EE6iyUeiAj',
-  '019EE7idTgniW', '019EE7idTgnny', '019EE7idTgnwi', '019EE7idTgnsJ', '019EBwErqBQoX', // fixed duplicate
-  '03348wRzYGHN', '03347TTgXTas', '03347TgmcTsX', '03347TTgXTpC', '03347TTkzRVf',
-  '02347TTgXTHH', '02347TgmcTeM', '019EBvkRkmvz8', '02348wRy5HDY', '03348wRy4xGY',
-  '019EE5jmsdsBe', '019EE5jmsdrxQ', '019EE5jmsds2u', '019EE5jmsdsVP', '019EE5jmsdXdL',
-  '019EE5jmsdXYt', '019EE5jmsdXQ9', '019EE5jmsdXQ6', '019EE5jmsdXKj', '019EE5jmsdXdJ',
-  '019EE5jmsdXvw', '019EE5jmsdXrf', '019EE5jmsdXvz', '019EE5jmsdrxW', '019EE5jmsds7L',
-  '019EE5jmsds2q', '019EE5jmsdsLU', '019EE6iygVbkc', '019EE5jmrBDyx', '019EE5jmrBZYJ',
-  '019EE5jmrBtsJ', '019EE6iygVwTi', '019EE5jmphuWa', '019EE5jmphuWc', '019EE5jmr8s5V',
-  '019EE5jmphufN', '019EE5jmphujv', '019EE5jmphupJ', '03347TTkz6Es',  '019EE5jmscrSJ',
-  '019EE5jmscrSF', '019EE5jmrBZYK', '019EE5jmrBtZf', '019EE5jmrBtiV', '019EE5jmscrfX',
-  '019EE5jmrBu6Z', '019EE5jmrBtsP', '019EE5jmrBtQo', '019EE5jmrBtQq', '019EE5jmrBtZk',
-  '019EE5jmrBu2C', '019EE5jmrBtwh', '019EE5jmrBtwp', '019EE5jmscrjs', '019EE5jmscrSD',
-  '019EE5jmscrb8', '019EE5jmsdBv8', '019EE5jmsdCDm', '019EE5jmsdC9M', '019EE5jmsdCT7',
-  '019EE6is62pYS', '019EE6is63UyN', '02347TTgYTxJ',  '019EE6is639R8', '019EBwErqAjgo',
-  '019EBwErqAjcP', '019EBwErqB4du', '019EBwErqB4wT', '019EE6iyUeiUR', '019EBwErqB5Kd',
-  '019EE6iyUf3Vu', '019EBwErqBQj7', '019EBwErqBk4C', '019EBwErqBjuM', '019EBwErqC5Tk',
-  '019EBwErqC5Y7', '019EE6iyUeiUV', '019EBwErqAjJh', '019EE6iyUeiUX', '019EE6iyUf3aF',
-  '019EE6iyUf3ef', '019EE6iyUeiKh', '019EE6iyUeiQ1', '019EE6iyUeiKe', '019EE6iyUeiKf',
-  '019EBwErqB4wX', '019EBwErqBQ7m', '019EBwErqBk8g', '019EBwErrdP3P', '019EBwErqBQaF',
-  '019EE6iyUf3ep', '019EBwErqC5EU', '019EBwErqBQei', '019EBwErqC5Tn', '019EBwErqBQVo',
-  '019EBwErqBjg3', '019EBwErqBQoW', '019EBwErqBQGZ', '019EBwErqBQaL', '019EBwErqBjbg',
-]
+// ─── Layout constants ─────────────────────────────────────────────────────────
+const COLS        = 9
+const ITEM_W      = 148
+const ITEM_H      = 148
+const GAP         = 28
+const COL_GAP     = ITEM_W + GAP
+const ROW_GAP     = ITEM_H + GAP
+const ROW_STAGGER = Math.round(COL_GAP / 2)
 
 function imgUrl(id, size = 600) {
   return `https://dms01.dimu.org/image/${id}?dimension=${size}x${size}`
 }
 
-// ─── Scatter layout ───────────────────────────────────────────────────────────
-const COLS       = 9
-const ITEM_W     = 148
-const ITEM_H     = 148
-const GAP        = 28   // px gap between item edges (same across all collection pages)
-const COL_GAP    = ITEM_W + GAP
-const ROW_GAP    = ITEM_H + GAP
-const ROW_STAGGER = Math.round(COL_GAP / 2)
+// ─── Fetch from S-TEK (Gösta Bodman Archive) — 50 per page ───────────────────
+function buildFetchUrl(start) {
+  return (
+    'https://api.dimu.org/api/solr/select?' +
+    'q=' + encodeURIComponent('filateli') +
+    '&rows=50&wt=json&api.key=demo' +
+    `&start=${start}` +
+    '&fq=' + encodeURIComponent('identifier.owner:S-TEK') +
+    '&fq=artifact.hasPictures:true' +
+    '&fq=' + encodeURIComponent('artifact.ingress.license:("CC by" OR "CC pdm" OR "CC by-sa" OR "CC0")')
+  )
+}
 
 function jitter(i, salt, range) {
   return ((i * salt + i * i * 7) % (range * 2 + 1)) - range
 }
 
-const POSITIONS = STAMPS.map((_, i) => {
-  const col = i % COLS
-  const row = Math.floor(i / COLS)
-  return [
-    col * COL_GAP + (row % 2 === 0 ? 0 : ROW_STAGGER) + jitter(i, 31, 12),
-    row * ROW_GAP + jitter(i, 17, 9),
-  ]
-})
-
-const W = (COLS - 1) * COL_GAP + ROW_STAGGER + ITEM_W + 80
-const H = (Math.ceil(STAMPS.length / COLS) - 1) * ROW_GAP + ITEM_H + 80
+function computeLayout(count) {
+  if (count === 0) return { positions: [], W: 1600, H: 900 }
+  const positions = Array.from({ length: count }, (_, i) => {
+    const col = i % COLS
+    const row = Math.floor(i / COLS)
+    return [
+      col * COL_GAP + (row % 2 === 0 ? 0 : ROW_STAGGER) + jitter(i, 31, 12),
+      row * ROW_GAP + jitter(i, 17, 9),
+    ]
+  })
+  const W = (COLS - 1) * COL_GAP + ROW_STAGGER + ITEM_W + 80
+  const H = (Math.ceil(count / COLS) - 1) * ROW_GAP + ITEM_H + 80
+  return { positions, W, H }
+}
 
 // ─── Stamp card ───────────────────────────────────────────────────────────────
-function StampCard({ id, x, y, onClick }) {
-  const src = imgUrl(id, 500)
+function StampCard({ doc, x, y, onClick }) {
+  const id        = doc['artifact.defaultMediaIdentifier']
+  const src       = imgUrl(id, 500)
   const processed = useRemovedBg(src)
 
   return (
     <div
-      onClick={() => processed && onClick(id)}
+      onClick={() => processed && onClick(doc)}
       style={{
         position: 'absolute', left: x, top: y,
         opacity: processed ? 1 : 0,
@@ -85,49 +70,29 @@ function StampCard({ id, x, y, onClick }) {
     >
       <img
         src={processed || src} alt=""
-        style={{ display: 'block', width: 148, height: 148, objectFit: 'contain' }}
+        style={{ display: 'block', width: ITEM_W, height: ITEM_H, objectFit: 'contain' }}
       />
     </div>
   )
 }
 
-// ─── Metadata fetch ───────────────────────────────────────────────────────────
-function useStampMeta(id) {
-  const [meta, setMeta] = useState(null)
-  useEffect(() => {
-    if (!id) return
-    setMeta(null)
-    fetch(
-      `https://api.dimu.org/api/solr/select?q=identifier.owner:S-TEK` +
-      `+AND+artifact.defaultMediaIdentifier:${id}&wt=json&rows=1&api.key=demo`
-    )
-      .then(r => r.json())
-      .then(d => {
-        const doc = d?.response?.docs?.[0]
-        if (!doc) return
-        setMeta({
-          title:     doc['artifact.ingress.title'] || '',
-          subjects: (doc['artifact.ingress.subjects'] || [])
-                      .filter(s => !['filateli', 'frimärke'].includes(s.toLowerCase())),
-          license:  (doc['artifact.ingress.license'] || []).join(', '),
-          catalogId: doc['identifier.id'] || '',
-          dimension: doc['artifact.defaultPictureDimension'] || '',
-          updated:   doc['artifact.updatedDate']?.slice(0, 10) || '',
-        })
-      })
-      .catch(() => {})
-  }, [id])
-  return meta
-}
-
 // ─── Detail overlay ───────────────────────────────────────────────────────────
-function DetailView({ id, onClose }) {
-  const src = imgUrl(id, 1000)
+function DetailView({ doc, onClose }) {
+  const id        = doc['artifact.defaultMediaIdentifier']
+  const src       = imgUrl(id, 1000)
   const processed = useRemovedBg(src, 36)
-  const meta = useStampMeta(id)
+
+  const title     = doc['artifact.ingress.title'] || ''
+  const subjects  = (doc['artifact.ingress.subjects'] || [])
+                      .filter(s => !['filateli', 'frimärke'].includes(s.toLowerCase()))
+  const license   = (doc['artifact.ingress.license'] || []).join(', ')
+  const catalogId = doc['identifier.id'] || ''
+  const dimension = doc['artifact.defaultPictureDimension'] || ''
+  const updated   = doc['artifact.updatedDate']?.slice(0, 10) || ''
+  const uniqueId  = doc['artifact.uniqueId'] || ''
 
   useEffect(() => {
-    const h = (e) => { if (e.key === 'Escape') onClose() }
+    const h = e => { if (e.key === 'Escape') onClose() }
     window.addEventListener('keydown', h)
     return () => window.removeEventListener('keydown', h)
   }, [onClose])
@@ -141,94 +106,85 @@ function DetailView({ id, onClose }) {
     }}>
       <div onClick={e => e.stopPropagation()} style={{
         display: 'flex', gap: 56, alignItems: 'flex-start',
-        padding: 48, maxWidth: 820, width: '100%',
+        padding: 48, maxWidth: 1300, width: '100%',
       }}>
 
         {/* stamp image */}
         <div style={{ flexShrink: 0 }}>
           <img src={processed || src} alt="" style={{
-            display: 'block', width: 300, height: 300,
+            display: 'block', width: 560, height: 560,
             objectFit: 'contain', objectPosition: 'top center',
             opacity: processed ? 1 : 0, transition: 'opacity 0.4s ease',
           }} />
         </div>
 
-        {/* meta */}
+        {/* metadata */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20, flex: 1 }}>
-          {meta ? (
-            <>
-              <p style={{
-                fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 300,
-                color: 'var(--text-primary)', lineHeight: 1.6,
-              }}>
-                {meta.title}
-              </p>
+          <p style={{
+            fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 300,
+            color: 'var(--text-primary)', lineHeight: 1.6,
+          }}>
+            {title || '—'}
+          </p>
 
-              {meta.subjects.length > 0 && (
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
-                  {meta.subjects.map(s => (
-                    <span key={s} style={{
-                      fontFamily: 'var(--font-mono)', fontSize: 8,
-                      color: 'var(--text-muted)', letterSpacing: '0.06em',
-                      textTransform: 'uppercase',
-                      border: '1px solid var(--border)',
-                      padding: '3px 7px',
-                    }}>
-                      {s}
-                    </span>
-                  ))}
-                </div>
-              )}
+          {subjects.length > 0 && (
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
+              {subjects.map(s => (
+                <span key={s} style={{
+                  fontFamily: 'var(--font-mono)', fontSize: 8,
+                  color: 'var(--text-muted)', letterSpacing: '0.06em',
+                  textTransform: 'uppercase',
+                  border: '1px solid var(--border)', padding: '3px 7px',
+                }}>
+                  {s}
+                </span>
+              ))}
+            </div>
+          )}
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
-                {[
-                  ['Collection', 'Gösta Bodmans Archive'],
-                  ['Museum',     'Tekniska museet (S-TEK)'],
-                  ['Catalog ID', meta.catalogId],
-                  ['Scan',       meta.dimension ? meta.dimension + ' px' : ''],
-                  ['License',    meta.license],
-                  ['Updated',    meta.updated],
-                ].filter(([, v]) => v).map(([label, value]) => (
-                  <div key={label} style={{ display: 'flex', gap: 16 }}>
-                    <span style={{
-                      fontFamily: 'var(--font-mono)', fontSize: 8,
-                      color: 'var(--text-dim)', letterSpacing: '0.08em',
-                      textTransform: 'uppercase', width: 80, flexShrink: 0, paddingTop: 1,
-                    }}>
-                      {label}
-                    </span>
-                    <span style={{
-                      fontFamily: 'var(--font-mono)', fontSize: 9,
-                      color: 'var(--text-muted)', letterSpacing: '0.04em', lineHeight: 1.4,
-                    }}>
-                      {value}
-                    </span>
-                  </div>
-                ))}
-              </div>
-
-              <a
-                href={`https://digitaltmuseum.se/${meta.catalogId}`}
-                target="_blank" rel="noreferrer"
-                style={{
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
+            {[
+              ['Collection', 'Gösta Bodmans Archive'],
+              ['Museum',     'Tekniska museet (S-TEK)'],
+              ['Catalog ID', catalogId],
+              ['Scan',       dimension ? dimension + ' px' : ''],
+              ['License',    license],
+              ['Updated',    updated],
+            ].filter(([, v]) => v).map(([label, value]) => (
+              <div key={label} style={{ display: 'flex', gap: 16 }}>
+                <span style={{
                   fontFamily: 'var(--font-mono)', fontSize: 8,
                   color: 'var(--text-dim)', letterSpacing: '0.08em',
-                  textTransform: 'uppercase', textDecoration: 'none',
-                  borderBottom: '1px solid var(--border)', paddingBottom: 2,
-                  width: 'fit-content', marginTop: 4,
-                }}
-                onMouseEnter={e => e.currentTarget.style.color = 'var(--text-muted)'}
-                onMouseLeave={e => e.currentTarget.style.color = 'var(--text-dim)'}
-              >
-                Open in Digitaltmuseum →
-              </a>
-            </>
-          ) : (
-            <p style={{
-              fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--text-muted)',
-            }}>
-              Loading…
-            </p>
+                  textTransform: 'uppercase', width: 80, flexShrink: 0, paddingTop: 1,
+                }}>
+                  {label}
+                </span>
+                <span style={{
+                  fontFamily: 'var(--font-mono)', fontSize: 9,
+                  color: 'var(--text-muted)', letterSpacing: '0.04em', lineHeight: 1.4,
+                }}>
+                  {value}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          {uniqueId && (
+            <a
+              href={`https://digitaltmuseum.se/${uniqueId}`}
+              target="_blank" rel="noreferrer"
+              style={{
+                fontFamily: 'var(--font-mono)', fontSize: 8,
+                color: 'var(--text-dim)', letterSpacing: '0.08em',
+                textTransform: 'uppercase', textDecoration: 'none',
+                borderBottom: '1px solid var(--border)', paddingBottom: 2,
+                width: 'fit-content', marginTop: 4,
+              }}
+              onMouseEnter={e => e.currentTarget.style.color = 'var(--text-muted)'}
+              onMouseLeave={e => e.currentTarget.style.color = 'var(--text-dim)'}
+            >
+              Open in Digitaltmuseum →
+            </a>
           )}
 
           <p style={{
@@ -244,11 +200,29 @@ function DetailView({ id, onClose }) {
   )
 }
 
+// ─── Terminal palette ─────────────────────────────────────────────────────────
+const T = {
+  bg:     '#000',
+  bright: '#a0e060',
+  mid:    '#507830',
+  dim:    '#2a4018',
+  border: '#192e10',
+  hover:  'rgba(100,200,50,0.07)',
+  F:      '"IBM Plex Mono", monospace',
+}
+
 // ─── Terminal detail ──────────────────────────────────────────────────────────
-function TerminalStampDetail({ id, onClose }) {
-  const src = imgUrl(id, 1000)
-  const meta = useStampMeta(id)
-  const F = '"IBM Plex Mono", monospace'
+function TerminalStampDetail({ doc, onClose }) {
+  const id        = doc['artifact.defaultMediaIdentifier']
+  const src       = imgUrl(id, 1000)
+  const title     = doc['artifact.ingress.title'] || ''
+  const subjects  = (doc['artifact.ingress.subjects'] || [])
+                      .filter(s => !['filateli', 'frimärke'].includes(s.toLowerCase()))
+  const license   = (doc['artifact.ingress.license'] || []).join(', ')
+  const catalogId = doc['identifier.id'] || ''
+  const dimension = doc['artifact.defaultPictureDimension'] || ''
+  const updated   = doc['artifact.updatedDate']?.slice(0, 10) || ''
+  const uniqueId  = doc['artifact.uniqueId'] || ''
 
   useEffect(() => {
     const h = e => { if (e.key === 'Escape') onClose() }
@@ -256,120 +230,87 @@ function TerminalStampDetail({ id, onClose }) {
     return () => window.removeEventListener('keydown', h)
   }, [onClose])
 
-  const rows = meta ? [
+  const rows = [
     ['COLLECTION', 'Gösta Bodmans Archive'],
     ['MUSEUM',     'Tekniska museet (S-TEK)'],
-    ['CATALOG ID', meta.catalogId],
-    ['SCAN',       meta.dimension ? meta.dimension + ' px' : ''],
-    ['LICENSE',    meta.license],
-    ['SUBJECTS',   meta.subjects.join(', ')],
-    ['UPDATED',    meta.updated],
-  ].filter(([, v]) => v) : []
+    ['CATALOG ID', catalogId],
+    ['SCAN',       dimension ? dimension + ' px' : ''],
+    ['LICENSE',    license],
+    ['SUBJECTS',   subjects.join(', ')],
+    ['UPDATED',    updated],
+  ].filter(([, v]) => v)
 
   return (
     <div onClick={onClose} style={{
       position: 'fixed', inset: 0, zIndex: 1000,
-      background: '#000', display: 'flex', flexDirection: 'column',
+      background: T.bg, display: 'flex', flexDirection: 'column',
     }}>
-      {/* Double header bar */}
-      <div style={{ borderBottom: '1px solid #fff', flexShrink: 0 }}>
+      {/* Header */}
+      <div style={{ borderBottom: `1px solid ${T.bright}`, flexShrink: 0 }}>
         <div style={{
-          padding: '0 20px', height: 42,
-          display: 'flex', alignItems: 'center',
-          borderBottom: '1px solid rgba(255,255,255,0.1)',
+          padding: '0 20px', height: 40,
+          display: 'flex', alignItems: 'center', gap: 20,
+          borderBottom: `1px solid ${T.border}`,
         }}>
-          <span style={{ fontFamily: F, fontSize: 9, letterSpacing: '0.12em', color: '#fff' }}>
+          <span style={{ fontFamily: T.F, fontSize: 9, letterSpacing: '0.12em', color: T.bright }}>
             STAMPS · OBJECT REPORT
           </span>
-          <span style={{ fontFamily: F, fontSize: 8, color: 'rgba(255,255,255,0.3)', marginLeft: 24, letterSpacing: '0.06em' }}>
-            REF: {id}
+          <span style={{ fontFamily: T.F, fontSize: 8, color: T.mid, letterSpacing: '0.06em' }}>
+            REF: {catalogId || '—'}
           </span>
-          <span style={{ marginLeft: 'auto', fontFamily: F, fontSize: 7.5, color: 'rgba(255,255,255,0.25)', letterSpacing: '0.1em' }}>
-            ◼ RECORD ACTIVE · [ESC] CLOSE
+          <span style={{ marginLeft: 'auto', fontFamily: T.F, fontSize: 7.5, color: T.dim, letterSpacing: '0.1em' }}>
+            ● RECORD OPEN · [ESC] BACK
           </span>
         </div>
-        <div style={{ padding: '7px 20px', display: 'flex', justifyContent: 'space-between' }}>
-          <span style={{ fontFamily: F, fontSize: 7.5, color: 'rgba(255,255,255,0.22)', letterSpacing: '0.08em' }}>
+        <div style={{ padding: '6px 20px', display: 'flex', justifyContent: 'space-between' }}>
+          <span style={{ fontFamily: T.F, fontSize: 7, color: T.dim, letterSpacing: '0.08em' }}>
             SRC: GÖSTA BODMANS ARCHIVE / TEKNISKA MUSEET S-TEK / STOCKHOLM, SE
           </span>
-          <span style={{ fontFamily: F, fontSize: 7.5, color: 'rgba(255,255,255,0.22)', letterSpacing: '0.08em' }}>
+          <span style={{ fontFamily: T.F, fontSize: 7, color: T.dim, letterSpacing: '0.08em' }}>
             TYPE: PHILATELIC · FILATELI
           </span>
         </div>
       </div>
 
-      {/* Body */}
       <div onClick={e => e.stopPropagation()} style={{ display: 'flex', flex: 1, overflow: 'hidden' }}>
-        {/* Left: metadata column */}
+        {/* Metadata panel */}
         <div style={{
-          width: 380, flexShrink: 0,
-          borderRight: '1px solid rgba(255,255,255,0.1)',
+          width: 360, flexShrink: 0,
+          borderRight: `1px solid ${T.border}`,
           overflowY: 'auto', display: 'flex', flexDirection: 'column',
         }}>
-          {meta ? (
-            <>
-              {meta.title && (
-                <div style={{ padding: '20px 24px 18px', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
-                  <p style={{ fontFamily: F, fontSize: 12, color: '#fff', lineHeight: 1.5, margin: 0 }}>
-                    {meta.title}
-                  </p>
-                </div>
-              )}
-              {rows.map(([label, value]) => (
-                <div key={label} style={{
-                  display: 'flex',
-                  borderBottom: '1px solid rgba(255,255,255,0.06)',
-                  padding: '10px 24px',
-                }}>
-                  <span style={{
-                    fontFamily: F, fontSize: 7.5, color: 'rgba(255,255,255,0.3)',
-                    letterSpacing: '0.1em', width: 100, flexShrink: 0, paddingTop: 2,
-                  }}>{label}</span>
-                  <span style={{
-                    fontFamily: F, fontSize: 8.5, color: 'rgba(255,255,255,0.8)',
-                    letterSpacing: '0.03em', lineHeight: 1.5,
-                  }}>{value}</span>
-                </div>
-              ))}
-              {meta.catalogId && (
-                <div style={{ padding: '16px 24px', marginTop: 'auto', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
-                  <a
-                    href={`https://digitaltmuseum.se/${meta.catalogId}`}
-                    target="_blank" rel="noreferrer"
-                    style={{
-                      fontFamily: F, fontSize: 7.5, color: '#fff',
-                      letterSpacing: '0.1em',
-                      textDecoration: 'none', borderBottom: '1px solid rgba(255,255,255,0.3)',
-                      paddingBottom: 2,
-                    }}
-                  >
-                    ↗ OPEN IN DIGITALTMUSEUM
-                  </a>
-                </div>
-              )}
-            </>
-          ) : (
-            <div style={{ padding: 24 }}>
-              <span style={{ fontFamily: F, fontSize: 8, color: 'rgba(255,255,255,0.3)', letterSpacing: '0.1em' }}>
-                RETRIEVING RECORD…
-              </span>
+          {title && (
+            <div style={{ padding: '18px 22px 16px', borderBottom: `1px solid ${T.border}` }}>
+              <p style={{ fontFamily: T.F, fontSize: 13, color: T.bright, lineHeight: 1.5, margin: 0 }}>
+                {title}
+              </p>
+            </div>
+          )}
+          {rows.map(([label, value]) => (
+            <div key={label} style={{
+              display: 'flex', borderBottom: `1px solid ${T.border}`, padding: '9px 22px',
+            }}>
+              <span style={{ fontFamily: T.F, fontSize: 7, color: T.dim, letterSpacing: '0.1em', width: 90, flexShrink: 0, paddingTop: 2 }}>{label}</span>
+              <span style={{ fontFamily: T.F, fontSize: 8.5, color: T.mid, letterSpacing: '0.03em', lineHeight: 1.5 }}>{value}</span>
+            </div>
+          ))}
+          {uniqueId && (
+            <div style={{ padding: '14px 22px', marginTop: 'auto', borderTop: `1px solid ${T.border}` }}>
+              <a href={`https://digitaltmuseum.se/${uniqueId}`} target="_blank" rel="noreferrer"
+                style={{ fontFamily: T.F, fontSize: 7.5, color: T.bright, letterSpacing: '0.1em', textDecoration: 'none', borderBottom: `1px solid ${T.mid}`, paddingBottom: 2 }}>
+                ↗ OPEN IN DIGITALTMUSEUM
+              </a>
             </div>
           )}
         </div>
 
-        {/* Right: image panel */}
-        <div style={{
-          flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center',
-          background: '#000', position: 'relative',
-        }}>
-          <span style={{ position: 'absolute', top: 16, left: 16, fontFamily: F, fontSize: 10, color: 'rgba(255,255,255,0.1)', lineHeight: 1 }}>┌</span>
-          <span style={{ position: 'absolute', top: 16, right: 16, fontFamily: F, fontSize: 10, color: 'rgba(255,255,255,0.1)', lineHeight: 1 }}>┐</span>
-          <span style={{ position: 'absolute', bottom: 16, left: 16, fontFamily: F, fontSize: 10, color: 'rgba(255,255,255,0.1)', lineHeight: 1 }}>└</span>
-          <span style={{ position: 'absolute', bottom: 16, right: 16, fontFamily: F, fontSize: 10, color: 'rgba(255,255,255,0.1)', lineHeight: 1 }}>┘</span>
-          <img src={src} alt="" style={{
-            maxWidth: 'calc(100% - 64px)', maxHeight: 'calc(100% - 64px)',
-            objectFit: 'contain', display: 'block',
-          }} />
+        {/* Image panel */}
+        <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', background: T.bg, position: 'relative' }}>
+          <span style={{ position: 'absolute', top: 14, left: 14, fontFamily: T.F, fontSize: 11, color: T.border, lineHeight: 1 }}>┌</span>
+          <span style={{ position: 'absolute', top: 14, right: 14, fontFamily: T.F, fontSize: 11, color: T.border, lineHeight: 1 }}>┐</span>
+          <span style={{ position: 'absolute', bottom: 14, left: 14, fontFamily: T.F, fontSize: 11, color: T.border, lineHeight: 1 }}>└</span>
+          <span style={{ position: 'absolute', bottom: 14, right: 14, fontFamily: T.F, fontSize: 11, color: T.border, lineHeight: 1 }}>┘</span>
+          <img src={src} alt="" style={{ maxWidth: 'calc(100% - 56px)', maxHeight: 'calc(100% - 56px)', objectFit: 'contain', display: 'block' }} />
         </div>
       </div>
     </div>
@@ -377,62 +318,42 @@ function TerminalStampDetail({ id, onClose }) {
 }
 
 // ─── Terminal gallery card ─────────────────────────────────────────────────────
-function TerminalStampCard({ id, index, onSelect }) {
-  const src = imgUrl(id, 300)
+function TerminalStampCard({ doc, index, onSelect }) {
+  const id    = doc['artifact.defaultMediaIdentifier']
+  const src   = imgUrl(id, 300)
+  const title = doc['artifact.ingress.title'] || ''
   const [loaded, setLoaded] = useState(false)
-  const F = '"IBM Plex Mono", monospace'
-  const col = (index % 6) + 1
-  const row = String.fromCharCode(65 + Math.floor(index / 6) % 26)
+  const [hov, setHov] = useState(false)
 
   return (
     <div
-      onClick={() => onSelect(id)}
-      style={{ display: 'flex', flexDirection: 'column', background: '#000', cursor: 'pointer' }}
-      onMouseEnter={e => { e.currentTarget.style.outline = '1px solid rgba(255,255,255,0.7)'; e.currentTarget.style.zIndex = '1' }}
-      onMouseLeave={e => { e.currentTarget.style.outline = 'none'; e.currentTarget.style.zIndex = '0' }}
+      onClick={() => onSelect(doc)}
+      onMouseEnter={() => setHov(true)}
+      onMouseLeave={() => setHov(false)}
+      style={{
+        display: 'flex', flexDirection: 'column', background: T.bg, cursor: 'pointer',
+        outline: hov ? `1px solid ${T.bright}` : `1px solid ${T.border}`,
+        transition: 'outline-color 0.12s',
+      }}
     >
-      {/* Top strip */}
       <div style={{
         display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-        padding: '5px 7px',
-        borderBottom: '1px solid rgba(255,255,255,0.07)',
+        padding: '4px 8px', borderBottom: `1px solid ${T.border}`,
       }}>
-        <span style={{ fontFamily: F, fontSize: 7, color: 'rgba(255,255,255,0.4)', letterSpacing: '0.07em' }}>
+        <span style={{ fontFamily: T.F, fontSize: 7, color: hov ? T.bright : T.mid, letterSpacing: '0.1em', transition: 'color 0.1s' }}>
           {String(index + 1).padStart(3, '0')}
         </span>
-        <span style={{ fontFamily: F, fontSize: 7, color: 'rgba(255,255,255,0.15)', letterSpacing: '0.04em' }}>
-          [{row}{col}]
-        </span>
       </div>
 
-      {/* Image area */}
-      <div style={{
-        aspectRatio: '1',
-        display: 'flex', alignItems: 'center', justifyContent: 'center',
-        padding: 10,
-        background: loaded ? '#000' : 'rgba(255,255,255,0.015)',
-        position: 'relative',
-      }}>
-        {!loaded && (
-          <span style={{ position: 'absolute', fontFamily: F, fontSize: 6, color: 'rgba(255,255,255,0.15)', letterSpacing: '0.1em' }}>
-            ···
-          </span>
-        )}
-        <img
-          src={src} alt=""
-          onLoad={() => setLoaded(true)}
-          style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', opacity: loaded ? 1 : 0, display: 'block' }}
-        />
+      <div style={{ aspectRatio: '1', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 8, background: loaded ? T.bg : T.hover, position: 'relative' }}>
+        {!loaded && <span style={{ position: 'absolute', fontFamily: T.F, fontSize: 8, color: T.dim, letterSpacing: '0.3em' }}>···</span>}
+        <img src={src} alt="" onLoad={() => setLoaded(true)}
+          style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', opacity: loaded ? 1 : 0, display: 'block' }} />
       </div>
 
-      {/* Bottom strip */}
-      <div style={{ padding: '5px 7px', borderTop: '1px solid rgba(255,255,255,0.07)' }}>
-        <span style={{
-          fontFamily: F, fontSize: 6.5, color: 'rgba(255,255,255,0.3)',
-          letterSpacing: '0.03em', display: 'block',
-          overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
-        }}>
-          {id}
+      <div style={{ padding: '4px 8px', borderTop: `1px solid ${T.border}` }}>
+        <span style={{ fontFamily: T.F, fontSize: 6.5, color: hov ? T.bright : T.mid, letterSpacing: '0.03em', display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', transition: 'color 0.1s' }}>
+          {title || id}
         </span>
       </div>
     </div>
@@ -440,94 +361,167 @@ function TerminalStampCard({ id, index, onSelect }) {
 }
 
 // ─── Terminal gallery ─────────────────────────────────────────────────────────
-function TerminalStamps() {
+function TerminalStamps({ stamps, loading }) {
   const [selected, setSelected] = useState(null)
-  const F = '"IBM Plex Mono", monospace'
+  const [query, setQuery] = useState('')
+  const inputRef = useRef(null)
+
+  const filtered = query.trim()
+    ? stamps.filter(d => {
+        const q = query.toLowerCase()
+        return (d['artifact.ingress.title'] || '').toLowerCase().includes(q) ||
+               (d['artifact.ingress.subjects'] || []).some(s => s.toLowerCase().includes(q)) ||
+               (d['identifier.id'] || '').toLowerCase().includes(q)
+      })
+    : stamps
+
+  useEffect(() => {
+    const h = e => { if (e.key === 'Escape' && !selected) { setQuery(''); inputRef.current?.focus() } }
+    window.addEventListener('keydown', h)
+    return () => window.removeEventListener('keydown', h)
+  }, [selected])
 
   return (
-    <div style={{ position: 'fixed', inset: 0, background: '#000', color: '#fff', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ position: 'fixed', inset: 0, background: T.bg, color: T.bright, display: 'flex', flexDirection: 'column' }}>
       <Nav />
 
-      {/* System header */}
-      <div style={{ marginTop: 42, borderBottom: '1px solid #fff', flexShrink: 0 }}>
-        <div style={{
-          padding: '10px 20px',
-          borderBottom: '1px solid rgba(255,255,255,0.1)',
-          display: 'flex', alignItems: 'center',
-        }}>
-          <span style={{ fontFamily: F, fontSize: 9, color: '#fff', letterSpacing: '0.12em' }}>
-            ARCHIVE BROWSER · STAMPS · GALLERY VIEW
+      {/* Header */}
+      <div style={{ marginTop: 40, borderBottom: `2px solid ${T.bright}`, flexShrink: 0 }}>
+        <div style={{ padding: '8px 20px', borderBottom: `1px solid ${T.border}`, display: 'flex', alignItems: 'center' }}>
+          <span style={{ fontFamily: T.F, fontSize: 9, color: T.bright, letterSpacing: '0.12em' }}>
+            STAMPS · GÖSTA BODMANS ARCHIVE
           </span>
-          <div style={{ marginLeft: 'auto', display: 'flex', gap: 24 }}>
-            <span style={{ fontFamily: F, fontSize: 7.5, color: 'rgba(255,255,255,0.4)', letterSpacing: '0.1em' }}>
-              {STAMPS.length} REC
+          <div style={{ marginLeft: 'auto', display: 'flex', gap: 20, alignItems: 'center' }}>
+            <span style={{ fontFamily: T.F, fontSize: 7.5, color: loading ? T.dim : T.mid, letterSpacing: '0.1em' }}>
+              {loading ? '◌ INDEXING...' : `◼ ${stamps.length} RECORDS`}
             </span>
-            <span style={{ fontFamily: F, fontSize: 7.5, color: 'rgba(255,255,255,0.4)', letterSpacing: '0.1em' }}>
-              ◼ INDEXED
-            </span>
+            {!loading && query && (
+              <span style={{ fontFamily: T.F, fontSize: 7.5, color: T.bright, letterSpacing: '0.1em' }}>
+                {filtered.length} MATCH
+              </span>
+            )}
           </div>
         </div>
-        <div style={{ padding: '7px 20px', display: 'flex', justifyContent: 'space-between' }}>
-          <span style={{ fontFamily: F, fontSize: 7.5, color: 'rgba(255,255,255,0.25)', letterSpacing: '0.08em' }}>
-            SRC: GÖSTA BODMANS ARCHIVE · TEKNISKA MUSEET S-TEK · STOCKHOLM, SE
-          </span>
-          <span style={{ fontFamily: F, fontSize: 7.5, color: 'rgba(255,255,255,0.25)', letterSpacing: '0.08em' }}>
-            LIC: CC-BY · CC-PDM
-          </span>
+        {/* Search bar */}
+        <div style={{ display: 'flex', alignItems: 'center', padding: '0 20px', borderBottom: `1px solid ${T.border}`, height: 34 }}>
+          <span style={{ fontFamily: T.F, fontSize: 10, color: T.mid, marginRight: 10, lineHeight: 1 }}>›</span>
+          <input
+            ref={inputRef}
+            type="text"
+            placeholder="FILTER BY TITLE, SUBJECT, OR CATALOG ID..."
+            value={query}
+            onChange={e => setQuery(e.target.value)}
+            style={{
+              flex: 1, background: 'none', border: 'none', outline: 'none',
+              fontFamily: T.F, fontSize: 8.5, color: T.bright,
+              letterSpacing: '0.08em', caretColor: T.bright,
+            }}
+          />
+          {query && (
+            <button onClick={() => setQuery('')} style={{ fontFamily: T.F, fontSize: 7.5, color: T.dim, background: 'none', border: 'none', cursor: 'pointer', letterSpacing: '0.1em' }}>
+              [CLR]
+            </button>
+          )}
         </div>
       </div>
 
-      {/* Gallery grid — scrollable */}
+      {/* Grid */}
       <div style={{ overflowY: 'auto', flex: 1 }}>
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(6, 1fr)',
-          gap: '1px',
-          background: 'rgba(255,255,255,0.07)',
-          padding: '1px',
-        }}>
-          {STAMPS.map((id, i) => (
-            <TerminalStampCard key={id} id={id} index={i} onSelect={setSelected} />
-          ))}
-        </div>
+        {filtered.length === 0 && !loading ? (
+          <div style={{ padding: 40, textAlign: 'center', fontFamily: T.F, fontSize: 8.5, color: T.dim, letterSpacing: '0.1em' }}>
+            NO RECORDS MATCH "{query}"
+          </div>
+        ) : (
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '1px', background: T.border }}>
+            {filtered.map((doc, i) => (
+              <TerminalStampCard key={doc['artifact.uuid']} doc={doc} index={i} onSelect={setSelected} />
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Status bar */}
-      <div style={{
-        borderTop: '1px solid rgba(255,255,255,0.12)',
-        padding: '7px 20px',
-        display: 'flex', alignItems: 'center', gap: 20,
-        flexShrink: 0,
-      }}>
-        <span style={{ fontFamily: F, fontSize: 7.5, color: 'rgba(255,255,255,0.25)', letterSpacing: '0.1em' }}>[SCROLL] NAVIGATE</span>
-        <span style={{ fontFamily: F, fontSize: 8, color: 'rgba(255,255,255,0.1)' }}>│</span>
-        <span style={{ fontFamily: F, fontSize: 7.5, color: 'rgba(255,255,255,0.25)', letterSpacing: '0.1em' }}>[CLICK] OPEN RECORD</span>
-        <span style={{ fontFamily: F, fontSize: 8, color: 'rgba(255,255,255,0.1)' }}>│</span>
-        <span style={{ fontFamily: F, fontSize: 7.5, color: 'rgba(255,255,255,0.25)', letterSpacing: '0.1em' }}>[T] TOGGLE MODE</span>
-        <span style={{ marginLeft: 'auto', fontFamily: F, fontSize: 7.5, color: 'rgba(255,255,255,0.18)', letterSpacing: '0.08em' }}>
-          {STAMPS.length}/{STAMPS.length} RECORDS DISPLAYED
+      <div style={{ borderTop: `1px solid ${T.border}`, padding: '5px 20px', display: 'flex', alignItems: 'center', gap: 20, flexShrink: 0 }}>
+        <span style={{ fontFamily: T.F, fontSize: 7, color: T.dim, letterSpacing: '0.1em' }}>[SCROLL] BROWSE</span>
+        <span style={{ fontFamily: T.F, fontSize: 7, color: T.border }}>│</span>
+        <span style={{ fontFamily: T.F, fontSize: 7, color: T.dim, letterSpacing: '0.1em' }}>[CLICK] OPEN RECORD</span>
+        <span style={{ fontFamily: T.F, fontSize: 7, color: T.border }}>│</span>
+        <span style={{ fontFamily: T.F, fontSize: 7, color: T.dim, letterSpacing: '0.1em' }}>[T] VISUAL MODE</span>
+        <span style={{ marginLeft: 'auto', fontFamily: T.F, fontSize: 7, color: T.mid, letterSpacing: '0.08em' }}>
+          {loading ? 'LOADING ARCHIVE...' : `${filtered.length} / ${stamps.length} RECORDS`}
         </span>
       </div>
 
-      {selected && <TerminalStampDetail id={selected} onClose={() => setSelected(null)} />}
+      {selected && <TerminalStampDetail doc={selected} onClose={() => setSelected(null)} />}
     </div>
   )
+}
+
+// ─── Mobile adapter ───────────────────────────────────────────────────────────
+function MobileStamps({ stamps, loading }) {
+  const items = stamps.map(doc => {
+    const id = doc['artifact.defaultMediaIdentifier']
+    return {
+      id:       doc['artifact.uuid'],
+      imageUrl: imgUrl(id, 900),
+      title:    doc['artifact.ingress.title'] || '',
+      subtitle: 'Gösta Bodmans Archive · S-TEK',
+      meta: [
+        { label: 'Catalog ID', value: doc['identifier.id'] || '' },
+        { label: 'License',    value: (doc['artifact.ingress.license'] || []).join(', ') },
+        { label: 'Subjects',   value: (doc['artifact.ingress.subjects'] || []).filter(s => !['filateli', 'frimärke'].includes(s.toLowerCase())).join(', ') },
+        { label: 'Updated',    value: doc['artifact.updatedDate']?.slice(0, 10) || '' },
+      ].filter(r => r.value),
+      externalUrl: doc['artifact.uniqueId'] ? `https://digitaltmuseum.se/${doc['artifact.uniqueId']}` : null,
+    }
+  })
+  return <MobileSwipeView items={items} loading={loading} category="stamps" />
 }
 
 // ─── Stamps page ──────────────────────────────────────────────────────────────
 export default function Stamps() {
   const { isTerminal } = useTerminal()
-  if (isTerminal) return <TerminalStamps />
+  const isMobile = useMobile()
+  const [stamps,   setStamps]   = useState([])
+  const [loading,  setLoading]  = useState(true)
   const [selected, setSelected] = useState(null)
-  const pos     = useRef({ x: 0, y: 0 })
-  const vel     = useRef({ x: 0, y: 0 })
-  const zoomRef = useRef(1)
-  const rafRef  = useRef(null)
-  const gridRef = useRef(null)
-  const MAX_X   = W / 2 + 80
-  const MAX_Y   = H / 2 + 80
 
-  // Wheel → pan; ⌘+wheel → zoom (disabled in terminal mode so native scroll works)
+  const pos       = useRef({ x: 0, y: 0 })
+  const vel       = useRef({ x: 0, y: 0 })
+  const zoomRef   = useRef(1)
+  const rafRef    = useRef(null)
+  const gridRef   = useRef(null)
+  const boundsRef = useRef({ maxX: 800, maxY: 600 })
+
+  const { positions, W, H } = useMemo(() => computeLayout(stamps.length), [stamps.length])
+
+  useEffect(() => {
+    boundsRef.current = { maxX: W / 2 + 80, maxY: H / 2 + 80 }
+  }, [W, H])
+
+  // Fetch 450 stamps — 9 pages × 50
+  useEffect(() => {
+    const starts = [0, 50, 100, 150, 200, 250, 300, 350, 400]
+    Promise.all(
+      starts.map(start =>
+        fetch(buildFetchUrl(start))
+          .then(r => r.json())
+          .then(d => d.response?.docs || [])
+          .catch(() => [])
+      )
+    ).then(pages => {
+      const seen = new Set()
+      const unique = pages.flat().filter(d => {
+        const id = d['artifact.uuid']
+        if (!id || seen.has(id) || !d['artifact.defaultMediaIdentifier']) return false
+        seen.add(id)
+        return true
+      })
+      setStamps(unique)
+      setLoading(false)
+    })
+  }, [])
+
   useEffect(() => {
     const onWheel = e => {
       if (isTerminal) return
@@ -542,9 +536,8 @@ export default function Stamps() {
     }
     window.addEventListener('wheel', onWheel, { passive: false })
     return () => window.removeEventListener('wheel', onWheel)
-  }, [])
+  }, [isTerminal])
 
-  // RAF with friction + zoom
   useEffect(() => {
     const FRICTION = 0.88
     const tick = () => {
@@ -552,10 +545,11 @@ export default function Stamps() {
       vel.current.y *= FRICTION
       pos.current.x += vel.current.x
       pos.current.y += vel.current.y
-      if (pos.current.x >  MAX_X) { pos.current.x =  MAX_X; vel.current.x *= -0.25 }
-      if (pos.current.x < -MAX_X) { pos.current.x = -MAX_X; vel.current.x *= -0.25 }
-      if (pos.current.y >  MAX_Y) { pos.current.y =  MAX_Y; vel.current.y *= -0.25 }
-      if (pos.current.y < -MAX_Y) { pos.current.y = -MAX_Y; vel.current.y *= -0.25 }
+      const { maxX, maxY } = boundsRef.current
+      if (pos.current.x >  maxX) { pos.current.x =  maxX; vel.current.x *= -0.25 }
+      if (pos.current.x < -maxX) { pos.current.x = -maxX; vel.current.x *= -0.25 }
+      if (pos.current.y >  maxY) { pos.current.y =  maxY; vel.current.y *= -0.25 }
+      if (pos.current.y < -maxY) { pos.current.y = -maxY; vel.current.y *= -0.25 }
       if (gridRef.current) {
         gridRef.current.style.transform =
           `translate(calc(-50% + ${pos.current.x}px), calc(-50% + ${pos.current.y}px)) scale(${zoomRef.current})`
@@ -566,11 +560,13 @@ export default function Stamps() {
     return () => cancelAnimationFrame(rafRef.current)
   }, [])
 
+  if (isMobile)    return <MobileStamps stamps={stamps} loading={loading} />
+  if (isTerminal) return <TerminalStamps stamps={stamps} loading={loading} />
+
   return (
     <div style={{ position: 'relative', width: '100%', height: '100%', overflow: 'hidden' }}>
       <Nav />
 
-      {/* canvas */}
       <div ref={gridRef} style={{
         position: 'absolute', top: '50%', left: '50%',
         transform: 'translate(-50%,-50%)',
@@ -578,12 +574,18 @@ export default function Stamps() {
         willChange: 'transform',
         marginTop: 30,
       }}>
-        {STAMPS.map((id, i) => (
-          <StampCard key={i} id={id} x={POSITIONS[i][0]} y={POSITIONS[i][1]} onClick={setSelected} />
+        {stamps.map((doc, i) => (
+          <StampCard
+            key={doc['artifact.uuid']}
+            doc={doc}
+            x={positions[i]?.[0] ?? 0}
+            y={positions[i]?.[1] ?? 0}
+            onClick={setSelected}
+          />
         ))}
       </div>
 
-      {selected && <DetailView id={selected} onClose={() => setSelected(null)} />}
+      {selected && <DetailView doc={selected} onClose={() => setSelected(null)} />}
     </div>
   )
 }

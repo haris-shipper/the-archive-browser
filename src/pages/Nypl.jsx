@@ -1,11 +1,14 @@
-import { useState, useEffect, useRef, useMemo } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import Nav from '../components/Nav.jsx'
 import { useTerminal } from '../context/TerminalContext.jsx'
+import { useMobile } from '../hooks/useMobile.js'
+import MobileSwipeView from '../components/MobileSwipeView.jsx'
 
-// ─── 100 book jacket imageIDs — NYPL "Collection of book jackets"
+// ─── 200 book jacket imageIDs — NYPL "Collection of book jackets"
 // Source: api.repo.nypl.org · Collection 274b79c0-c5b6-012f-1730-58d385a7bc34
 // Images served publicly by NYPL Digital Collections
 const IMAGE_IDS = [
+  // Original 100
   '487624', '496639', '487625', '496640', '487626', '496641', '487627', '496642',
   '487628', '496643', '487629', '496644', '487630', '496645', '487631', '496646',
   '487632', '496647', '487633', '496648', '487634', '496649', '487635', '496650',
@@ -19,6 +22,20 @@ const IMAGE_IDS = [
   '487664', '496673', '487665', '496674', '487666', '496675', '487667', '496676',
   '487668', '496677', '487669', '496678', '487670', '496679', '487671', '496680',
   '487672', '496681', '487673', '496682',
+  // Additional 100 — extended sequences from the same collection
+  '487674', '496683', '487675', '496684', '487676', '496685', '487677', '496686',
+  '487678', '496687', '487679', '496688', '487680', '496689', '487681', '496690',
+  '487682', '496691', '487683', '496692', '487684', '496693', '487685', '496694',
+  '487686', '496695', '487687', '496696', '487688', '496697', '487689', '496698',
+  '487690', '496699', '487691', '496700', '487692', '496701', '487693', '496702',
+  '487694', '496703', '487695', '496704', '487696', '496705', '487697', '496706',
+  '487698', '496707', '487699', '496708', '487700', '496709', '487701', '496710',
+  '487702', '496711', '487703', '496712', '487704', '496713', '487705', '496714',
+  '487706', '496715', '487707', '496716', '487708', '496717', '487709', '496718',
+  '487710', '496719', '487711', '496720', '487712', '496721', '487713', '496722',
+  '487714', '496723', '487715', '496724', '487716', '496725', '487717', '496726',
+  '487718', '496727', '487719', '496728', '487720', '496729', '487721', '496730',
+  '487722', '496731', '487723', '496732',
 ]
 
 function nyplImg(imageID, size = 'r') {
@@ -99,7 +116,7 @@ function DetailView({ imageID, onClose }) {
     }}>
       <div onClick={e => e.stopPropagation()} style={{
         display: 'flex', gap: 56, alignItems: 'flex-start',
-        padding: 48, maxWidth: 840, width: '100%',
+        padding: 48, maxWidth: 1200, width: '100%',
       }}>
 
         {/* image */}
@@ -107,7 +124,7 @@ function DetailView({ imageID, onClose }) {
           <img src={src} alt=""
             onLoad={() => setImgLoaded(true)}
             style={{
-              display: 'block', width: 260, height: 360,
+              display: 'block', width: 460, height: 620,
               objectFit: 'contain', objectPosition: 'top center',
               opacity: imgLoaded ? 1 : 0, transition: 'opacity 0.4s ease',
             }}
@@ -170,10 +187,15 @@ function DetailView({ imageID, onClose }) {
   )
 }
 
+// ─── Terminal palette ─────────────────────────────────────────────────────────
+const T = {
+  bg: '#000', bright: '#a0e060', mid: '#507830', dim: '#2a4018',
+  border: '#192e10', hover: 'rgba(100,200,50,0.07)', F: '"IBM Plex Mono", monospace',
+}
+
 // ─── Terminal detail ──────────────────────────────────────────────────────────
 function TerminalNyplDetail({ imageID, onClose }) {
   const src = nyplImg(imageID, 'w')
-  const F = '"IBM Plex Mono", monospace'
 
   useEffect(() => {
     const h = e => { if (e.key === 'Escape') onClose() }
@@ -182,83 +204,45 @@ function TerminalNyplDetail({ imageID, onClose }) {
   }, [onClose])
 
   return (
-    <div onClick={onClose} style={{
-      position: 'fixed', inset: 0, zIndex: 1000,
-      background: '#000', display: 'flex', flexDirection: 'column',
-    }}>
-      <div style={{ borderBottom: '1px solid #fff', flexShrink: 0 }}>
-        <div style={{
-          padding: '0 20px', height: 42,
-          display: 'flex', alignItems: 'center',
-          borderBottom: '1px solid rgba(255,255,255,0.1)',
-        }}>
-          <span style={{ fontFamily: F, fontSize: 9, letterSpacing: '0.12em', color: '#fff' }}>
-            BOOK JACKETS · OBJECT REPORT
-          </span>
-          <span style={{ fontFamily: F, fontSize: 8, color: 'rgba(255,255,255,0.3)', marginLeft: 24, letterSpacing: '0.06em' }}>
-            REF: {imageID}
-          </span>
-          <span style={{ marginLeft: 'auto', fontFamily: F, fontSize: 7.5, color: 'rgba(255,255,255,0.25)', letterSpacing: '0.1em' }}>
-            ◼ RECORD ACTIVE · [ESC] CLOSE
-          </span>
+    <div onClick={onClose} style={{ position: 'fixed', inset: 0, zIndex: 1000, background: T.bg, display: 'flex', flexDirection: 'column' }}>
+      <div style={{ borderBottom: `2px solid ${T.bright}`, flexShrink: 0 }}>
+        <div style={{ padding: '0 20px', height: 40, display: 'flex', alignItems: 'center', gap: 20, borderBottom: `1px solid ${T.border}` }}>
+          <span style={{ fontFamily: T.F, fontSize: 9, letterSpacing: '0.12em', color: T.bright }}>BOOK JACKETS · OBJECT REPORT</span>
+          <span style={{ fontFamily: T.F, fontSize: 8, color: T.mid, letterSpacing: '0.06em' }}>REF: {imageID}</span>
+          <span style={{ marginLeft: 'auto', fontFamily: T.F, fontSize: 7.5, color: T.dim, letterSpacing: '0.1em' }}>● RECORD OPEN · [ESC] BACK</span>
         </div>
-        <div style={{ padding: '7px 20px', display: 'flex', justifyContent: 'space-between' }}>
-          <span style={{ fontFamily: F, fontSize: 7.5, color: 'rgba(255,255,255,0.22)', letterSpacing: '0.08em' }}>
-            SRC: NEW YORK PUBLIC LIBRARY DIGITAL COLLECTIONS / NYPL.ORG
-          </span>
-          <span style={{ fontFamily: F, fontSize: 7.5, color: 'rgba(255,255,255,0.22)', letterSpacing: '0.08em' }}>
-            TYPE: BOOK JACKET · COVER ART
-          </span>
+        <div style={{ padding: '6px 20px', display: 'flex', justifyContent: 'space-between' }}>
+          <span style={{ fontFamily: T.F, fontSize: 7, color: T.dim }}>SRC: NEW YORK PUBLIC LIBRARY DIGITAL COLLECTIONS</span>
+          <span style={{ fontFamily: T.F, fontSize: 7, color: T.dim }}>TYPE: BOOK JACKET · COVER ART</span>
         </div>
       </div>
-
       <div onClick={e => e.stopPropagation()} style={{ display: 'flex', flex: 1, overflow: 'hidden' }}>
-        <div style={{
-          width: 380, flexShrink: 0,
-          borderRight: '1px solid rgba(255,255,255,0.1)',
-          overflowY: 'auto', display: 'flex', flexDirection: 'column',
-        }}>
+        <div style={{ width: 360, flexShrink: 0, borderRight: `1px solid ${T.border}`, overflowY: 'auto', display: 'flex', flexDirection: 'column' }}>
           {[
-            ['COLLECTION', 'NYPL Book Jackets'],
-            ['IMAGE ID',   imageID],
-            ['LICENSE',    'Public domain'],
-            ['SOURCE',     'NYPL Digital Collections'],
-            ['COLLECTION ID', '274b79c0-c5b6-012f-1730-58d385a7bc34'],
+            ['COLLECTION',    'NYPL Book Jackets'],
+            ['IMAGE ID',      imageID],
+            ['LICENSE',       'Public domain'],
+            ['SOURCE',        'NYPL Digital Collections'],
+            ['COLLECTION ID', '274b79c0-c5b6-012f'],
           ].map(([label, value]) => (
-            <div key={label} style={{
-              display: 'flex',
-              borderBottom: '1px solid rgba(255,255,255,0.06)',
-              padding: '10px 24px',
-            }}>
-              <span style={{ fontFamily: F, fontSize: 7.5, color: 'rgba(255,255,255,0.3)', letterSpacing: '0.1em', width: 120, flexShrink: 0, paddingTop: 2 }}>{label}</span>
-              <span style={{ fontFamily: F, fontSize: 8.5, color: 'rgba(255,255,255,0.8)', letterSpacing: '0.03em', lineHeight: 1.5 }}>{value}</span>
+            <div key={label} style={{ display: 'flex', borderBottom: `1px solid ${T.border}`, padding: '9px 22px' }}>
+              <span style={{ fontFamily: T.F, fontSize: 7, color: T.dim, letterSpacing: '0.1em', width: 110, flexShrink: 0, paddingTop: 2 }}>{label}</span>
+              <span style={{ fontFamily: T.F, fontSize: 8.5, color: T.mid, letterSpacing: '0.03em', lineHeight: 1.5 }}>{value}</span>
             </div>
           ))}
-          <div style={{ padding: '16px 24px', marginTop: 'auto', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
-            <a
-              href="https://digitalcollections.nypl.org/collections/274b79c0-c5b6-012f-1730-58d385a7bc34"
-              target="_blank" rel="noreferrer"
-              style={{
-                fontFamily: F, fontSize: 7.5, color: '#fff',
-                letterSpacing: '0.1em',
-                textDecoration: 'none', borderBottom: '1px solid rgba(255,255,255,0.3)',
-                paddingBottom: 2,
-              }}
-            >
+          <div style={{ padding: '14px 22px', marginTop: 'auto', borderTop: `1px solid ${T.border}` }}>
+            <a href="https://digitalcollections.nypl.org/collections/274b79c0-c5b6-012f-1730-58d385a7bc34" target="_blank" rel="noreferrer"
+              style={{ fontFamily: T.F, fontSize: 7.5, color: T.bright, letterSpacing: '0.1em', textDecoration: 'none', borderBottom: `1px solid ${T.mid}`, paddingBottom: 2 }}>
               ↗ OPEN IN NYPL DIGITAL COLLECTIONS
             </a>
           </div>
         </div>
-
-        <div style={{
-          flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center',
-          background: '#000', position: 'relative',
-        }}>
-          <span style={{ position: 'absolute', top: 16, left: 16, fontFamily: F, fontSize: 10, color: 'rgba(255,255,255,0.1)', lineHeight: 1 }}>┌</span>
-          <span style={{ position: 'absolute', top: 16, right: 16, fontFamily: F, fontSize: 10, color: 'rgba(255,255,255,0.1)', lineHeight: 1 }}>┐</span>
-          <span style={{ position: 'absolute', bottom: 16, left: 16, fontFamily: F, fontSize: 10, color: 'rgba(255,255,255,0.1)', lineHeight: 1 }}>└</span>
-          <span style={{ position: 'absolute', bottom: 16, right: 16, fontFamily: F, fontSize: 10, color: 'rgba(255,255,255,0.1)', lineHeight: 1 }}>┘</span>
-          <img src={src} alt="" style={{ maxWidth: 'calc(100% - 64px)', maxHeight: 'calc(100% - 64px)', objectFit: 'contain', display: 'block' }} />
+        <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', background: T.bg, position: 'relative' }}>
+          <span style={{ position: 'absolute', top: 14, left: 14, fontFamily: T.F, fontSize: 11, color: T.border, lineHeight: 1 }}>┌</span>
+          <span style={{ position: 'absolute', top: 14, right: 14, fontFamily: T.F, fontSize: 11, color: T.border, lineHeight: 1 }}>┐</span>
+          <span style={{ position: 'absolute', bottom: 14, left: 14, fontFamily: T.F, fontSize: 11, color: T.border, lineHeight: 1 }}>└</span>
+          <span style={{ position: 'absolute', bottom: 14, right: 14, fontFamily: T.F, fontSize: 11, color: T.border, lineHeight: 1 }}>┘</span>
+          <img src={src} alt="" style={{ maxWidth: 'calc(100% - 56px)', maxHeight: 'calc(100% - 56px)', objectFit: 'contain', display: 'block' }} />
         </div>
       </div>
     </div>
@@ -269,57 +253,23 @@ function TerminalNyplDetail({ imageID, onClose }) {
 function TerminalNyplCard({ imageID, index, onSelect }) {
   const src = nyplImg(imageID, 'r')
   const [loaded, setLoaded] = useState(false)
-  const F = '"IBM Plex Mono", monospace'
-  const col = (index % 5) + 1
-  const row = String.fromCharCode(65 + Math.floor(index / 5) % 26)
+  const [hov, setHov] = useState(false)
 
   return (
-    <div
-      onClick={() => onSelect(imageID)}
-      style={{ display: 'flex', flexDirection: 'column', background: '#000', cursor: 'pointer' }}
-      onMouseEnter={e => { e.currentTarget.style.outline = '1px solid rgba(255,255,255,0.7)'; e.currentTarget.style.zIndex = '1' }}
-      onMouseLeave={e => { e.currentTarget.style.outline = 'none'; e.currentTarget.style.zIndex = '0' }}
-    >
-      {/* Top strip */}
-      <div style={{
-        display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-        padding: '5px 7px',
-        borderBottom: '1px solid rgba(255,255,255,0.07)',
-      }}>
-        <span style={{ fontFamily: F, fontSize: 7, color: 'rgba(255,255,255,0.4)', letterSpacing: '0.07em' }}>
+    <div onClick={() => onSelect(imageID)} onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}
+      style={{ display: 'flex', flexDirection: 'column', background: T.bg, cursor: 'pointer', outline: hov ? `1px solid ${T.bright}` : `1px solid ${T.border}`, transition: 'outline-color 0.12s' }}>
+      <div style={{ display: 'flex', padding: '4px 8px', borderBottom: `1px solid ${T.border}` }}>
+        <span style={{ fontFamily: T.F, fontSize: 7, color: hov ? T.bright : T.mid, letterSpacing: '0.1em', transition: 'color 0.1s' }}>
           {String(index + 1).padStart(3, '0')}
         </span>
-        <span style={{ fontFamily: F, fontSize: 7, color: 'rgba(255,255,255,0.15)', letterSpacing: '0.04em' }}>
-          [{row}{col}]
-        </span>
       </div>
-
-      {/* Portrait image area */}
-      <div style={{
-        aspectRatio: '3/4',
-        display: 'flex', alignItems: 'center', justifyContent: 'center',
-        padding: 10,
-        background: loaded ? '#000' : 'rgba(255,255,255,0.015)',
-        position: 'relative',
-      }}>
-        {!loaded && (
-          <span style={{ position: 'absolute', fontFamily: F, fontSize: 6, color: 'rgba(255,255,255,0.15)', letterSpacing: '0.1em' }}>···</span>
-        )}
-        <img
-          src={src} alt=""
-          onLoad={() => setLoaded(true)}
-          style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', opacity: loaded ? 1 : 0, display: 'block' }}
-        />
+      <div style={{ aspectRatio: '3/4', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 8, background: loaded ? T.bg : T.hover, position: 'relative' }}>
+        {!loaded && <span style={{ position: 'absolute', fontFamily: T.F, fontSize: 8, color: T.dim, letterSpacing: '0.3em' }}>···</span>}
+        <img src={src} alt="" onLoad={() => setLoaded(true)} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', opacity: loaded ? 1 : 0, display: 'block' }} />
       </div>
-
-      {/* Bottom strip */}
-      <div style={{ padding: '5px 7px', borderTop: '1px solid rgba(255,255,255,0.07)' }}>
-        <span style={{
-          fontFamily: F, fontSize: 6.5, color: 'rgba(255,255,255,0.3)',
-          letterSpacing: '0.03em', display: 'block',
-          overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
-        }}>
-          {imageID}
+      <div style={{ padding: '4px 8px', borderTop: `1px solid ${T.border}` }}>
+        <span style={{ fontFamily: T.F, fontSize: 6.5, color: hov ? T.bright : T.dim, letterSpacing: '0.04em', display: 'block', transition: 'color 0.1s' }}>
+          ID: {imageID}
         </span>
       </div>
     </div>
@@ -329,81 +279,78 @@ function TerminalNyplCard({ imageID, index, onSelect }) {
 // ─── Terminal gallery ─────────────────────────────────────────────────────────
 function TerminalNypl() {
   const [selected, setSelected] = useState(null)
-  const F = '"IBM Plex Mono", monospace'
+  const [query, setQuery] = useState('')
+  const inputRef = useRef(null)
+
+  const filtered = query.trim()
+    ? IMAGE_IDS.filter(id => id.includes(query.trim()))
+    : IMAGE_IDS
+
+  useEffect(() => {
+    const h = e => { if (e.key === 'Escape' && !selected) { setQuery(''); inputRef.current?.focus() } }
+    window.addEventListener('keydown', h)
+    return () => window.removeEventListener('keydown', h)
+  }, [selected])
 
   return (
-    <div style={{ position: 'fixed', inset: 0, background: '#000', color: '#fff', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ position: 'fixed', inset: 0, background: T.bg, color: T.bright, display: 'flex', flexDirection: 'column' }}>
       <Nav />
-
-      {/* System header */}
-      <div style={{ marginTop: 42, borderBottom: '1px solid #fff', flexShrink: 0 }}>
-        <div style={{
-          padding: '10px 20px',
-          borderBottom: '1px solid rgba(255,255,255,0.1)',
-          display: 'flex', alignItems: 'center',
-        }}>
-          <span style={{ fontFamily: F, fontSize: 9, color: '#fff', letterSpacing: '0.12em' }}>
-            ARCHIVE BROWSER · BOOK JACKETS · GALLERY VIEW
-          </span>
-          <div style={{ marginLeft: 'auto', display: 'flex', gap: 24 }}>
-            <span style={{ fontFamily: F, fontSize: 7.5, color: 'rgba(255,255,255,0.4)', letterSpacing: '0.1em' }}>
-              {IMAGE_IDS.length} REC
-            </span>
-            <span style={{ fontFamily: F, fontSize: 7.5, color: 'rgba(255,255,255,0.4)', letterSpacing: '0.1em' }}>
-              ◼ INDEXED
-            </span>
+      <div style={{ marginTop: 40, borderBottom: `2px solid ${T.bright}`, flexShrink: 0 }}>
+        <div style={{ padding: '8px 20px', borderBottom: `1px solid ${T.border}`, display: 'flex', alignItems: 'center' }}>
+          <span style={{ fontFamily: T.F, fontSize: 9, color: T.bright, letterSpacing: '0.12em' }}>BOOK JACKETS · NYPL DIGITAL COLLECTIONS</span>
+          <div style={{ marginLeft: 'auto', display: 'flex', gap: 20, alignItems: 'center' }}>
+            <span style={{ fontFamily: T.F, fontSize: 7.5, color: T.mid, letterSpacing: '0.1em' }}>◼ {IMAGE_IDS.length} RECORDS</span>
+            {query && <span style={{ fontFamily: T.F, fontSize: 7.5, color: T.bright, letterSpacing: '0.1em' }}>{filtered.length} MATCH</span>}
           </div>
         </div>
-        <div style={{ padding: '7px 20px', display: 'flex', justifyContent: 'space-between' }}>
-          <span style={{ fontFamily: F, fontSize: 7.5, color: 'rgba(255,255,255,0.25)', letterSpacing: '0.08em' }}>
-            SRC: NEW YORK PUBLIC LIBRARY DIGITAL COLLECTIONS · COLLECTION 274b79c0
-          </span>
-          <span style={{ fontFamily: F, fontSize: 7.5, color: 'rgba(255,255,255,0.25)', letterSpacing: '0.08em' }}>
-            LIC: PUBLIC DOMAIN
-          </span>
+        <div style={{ display: 'flex', alignItems: 'center', padding: '0 20px', borderBottom: `1px solid ${T.border}`, height: 34 }}>
+          <span style={{ fontFamily: T.F, fontSize: 10, color: T.mid, marginRight: 10, lineHeight: 1 }}>›</span>
+          <input ref={inputRef} type="text" placeholder="FILTER BY IMAGE ID..." value={query} onChange={e => setQuery(e.target.value)}
+            style={{ flex: 1, background: 'none', border: 'none', outline: 'none', fontFamily: T.F, fontSize: 8.5, color: T.bright, letterSpacing: '0.08em', caretColor: T.bright }} />
+          {query && <button onClick={() => setQuery('')} style={{ fontFamily: T.F, fontSize: 7.5, color: T.dim, background: 'none', border: 'none', cursor: 'pointer', letterSpacing: '0.1em' }}>[CLR]</button>}
         </div>
       </div>
-
-      {/* Gallery grid — scrollable */}
       <div style={{ overflowY: 'auto', flex: 1 }}>
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(5, 1fr)',
-          gap: '1px',
-          background: 'rgba(255,255,255,0.07)',
-          padding: '1px',
-        }}>
-          {IMAGE_IDS.map((id, i) => (
-            <TerminalNyplCard key={id} imageID={id} index={i} onSelect={setSelected} />
-          ))}
-        </div>
+        {filtered.length === 0 ? (
+          <div style={{ padding: 40, textAlign: 'center', fontFamily: T.F, fontSize: 8.5, color: T.dim, letterSpacing: '0.1em' }}>NO RECORDS MATCH "{query}"</div>
+        ) : (
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '1px', background: T.border }}>
+            {filtered.map((id, i) => <TerminalNyplCard key={id} imageID={id} index={i} onSelect={setSelected} />)}
+          </div>
+        )}
       </div>
-
-      {/* Status bar */}
-      <div style={{
-        borderTop: '1px solid rgba(255,255,255,0.12)',
-        padding: '7px 20px',
-        display: 'flex', alignItems: 'center', gap: 20,
-        flexShrink: 0,
-      }}>
-        <span style={{ fontFamily: F, fontSize: 7.5, color: 'rgba(255,255,255,0.25)', letterSpacing: '0.1em' }}>[SCROLL] NAVIGATE</span>
-        <span style={{ fontFamily: F, fontSize: 8, color: 'rgba(255,255,255,0.1)' }}>│</span>
-        <span style={{ fontFamily: F, fontSize: 7.5, color: 'rgba(255,255,255,0.25)', letterSpacing: '0.1em' }}>[CLICK] OPEN RECORD</span>
-        <span style={{ fontFamily: F, fontSize: 8, color: 'rgba(255,255,255,0.1)' }}>│</span>
-        <span style={{ fontFamily: F, fontSize: 7.5, color: 'rgba(255,255,255,0.25)', letterSpacing: '0.1em' }}>[T] TOGGLE MODE</span>
-        <span style={{ marginLeft: 'auto', fontFamily: F, fontSize: 7.5, color: 'rgba(255,255,255,0.18)', letterSpacing: '0.08em' }}>
-          {IMAGE_IDS.length}/{IMAGE_IDS.length} RECORDS DISPLAYED
+      <div style={{ borderTop: `1px solid ${T.border}`, padding: '5px 20px', display: 'flex', alignItems: 'center', gap: 20, flexShrink: 0 }}>
+        <span style={{ fontFamily: T.F, fontSize: 7, color: T.dim, letterSpacing: '0.1em' }}>[SCROLL] BROWSE</span>
+        <span style={{ fontFamily: T.F, fontSize: 7, color: T.border }}>│</span>
+        <span style={{ fontFamily: T.F, fontSize: 7, color: T.dim, letterSpacing: '0.1em' }}>[CLICK] OPEN RECORD</span>
+        <span style={{ fontFamily: T.F, fontSize: 7, color: T.border }}>│</span>
+        <span style={{ fontFamily: T.F, fontSize: 7, color: T.dim, letterSpacing: '0.1em' }}>[T] VISUAL MODE</span>
+        <span style={{ marginLeft: 'auto', fontFamily: T.F, fontSize: 7, color: T.mid, letterSpacing: '0.08em' }}>
+          {filtered.length} / {IMAGE_IDS.length} RECORDS
         </span>
       </div>
-
       {selected && <TerminalNyplDetail imageID={selected} onClose={() => setSelected(null)} />}
     </div>
   )
 }
 
+// ─── Mobile adapter ───────────────────────────────────────────────────────────
+function MobileNypl() {
+  const items = IMAGE_IDS.map(id => ({
+    id,
+    imageUrl:    nyplImg(id, 'r'),
+    title:       '',
+    subtitle:    `NYPL Digital Collections`,
+    meta:        [{ label: 'Image ID', value: id }],
+    externalUrl: null,
+  }))
+  return <MobileSwipeView items={items} loading={false} category="nypl" />
+}
+
 // ─── Book Jackets page ────────────────────────────────────────────────────────
 export default function Nypl() {
   const { isTerminal } = useTerminal()
+  const isMobile = useMobile()
   const [selected, setSelected] = useState(null)
   const pos     = useRef({ x: 0, y: 0 })
   const vel     = useRef({ x: 0, y: 0 })
@@ -452,6 +399,7 @@ export default function Nypl() {
     return () => cancelAnimationFrame(rafRef.current)
   }, [])
 
+  if (isMobile)    return <MobileNypl />
   if (isTerminal) return <TerminalNypl />
 
   return (
